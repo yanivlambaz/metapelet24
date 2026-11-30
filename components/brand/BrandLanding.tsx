@@ -2,7 +2,7 @@ import BrandHeader from "./BrandHeader";
 import { CallButton, MobileCallBar, WhatsAppLink } from "./actions";
 import { ContextualCallback } from "./ContextualCallback";
 import { COVERAGE_HEADLINE, IMAGES, LANDING_FAQ, PROMISES, PROMISE_LEDGER, type PromiseId } from "./content";
-import { IconClock, IconDocument, IconMap, IconPerson } from "./icons";
+import { IconCheck, IconClock, IconDocument, IconMap, IconPerson } from "./icons";
 import { LeadCaptureCard, QuickLeadForm } from "./lead-forms";
 import { BrandFooter, BrandRoot, CroppedImage, FaqList, LicensePanel, LicenseStrip, ProcessList } from "./ui";
 
@@ -11,6 +11,7 @@ const PROMISE_ICONS: Record<PromiseId, typeof IconClock> = {
   human: IconPerson,
   urgent: IconClock,
   coverage: IconMap,
+  sameDay: IconCheck,
 };
 
 const SECTION = "mx-auto max-w-[1240px] px-5 lg:px-8";
@@ -39,16 +40,16 @@ export default function BrandLanding() {
               </div>
 
               <div className="mt-5 hidden lg:block lg:max-w-[30rem]">
-                <CallButton id="hero-call" size="lg" label="צריכים מטפלת? דברו איתנו" />
+                <CallButton id="hero-call" location="hero" size="lg" label="צריכים מטפלת? דברו איתנו" />
                 <div className="mt-2.5 flex items-center justify-between gap-3 text-[13px] text-(--nc-muted) lg:text-[14px]">
                   <span>{PROMISES.human} · ללא התחייבות</span>
-                  <WhatsAppLink className="!text-[13px] lg:!text-[14px]" />
+                  <WhatsAppLink location="hero" className="!text-[13px] lg:!text-[14px]" />
                 </div>
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-3 text-[13px] text-(--nc-muted) lg:hidden">
                 <span>{PROMISES.human} · ללא התחייבות</span>
-                <WhatsAppLink className="!text-[13px]" />
+                <WhatsAppLink location="hero-mobile" className="!text-[13px]" />
               </div>
 
               <ol className="mt-10 hidden border-t border-(--nc-line) lg:grid lg:grid-cols-2">
@@ -165,8 +166,8 @@ export default function BrandLanding() {
               <p className="mt-2.5 text-[16px] text-white/75 lg:text-[18px]">
                 {PROMISES.urgent}, {PROMISES.urgentQualifier}. שיחה ראשונית ללא התחייבות.
               </p>
-              <CallButton size="lg" className="mt-6 lg:max-w-[30rem]" />
-              <WhatsAppLink tone="light" className="mt-4" />
+              <CallButton location="close" size="lg" className="mt-6 lg:max-w-[30rem]" />
+              <WhatsAppLink location="close" tone="light" className="mt-4" />
             </div>
             <div className="mt-9 border-t border-white/15 pt-7 lg:col-span-6 lg:mt-0 lg:border-t-0 lg:pt-0">
               <p className="text-[17px] font-bold">מעדיפים שנחזור אליכם?</p>

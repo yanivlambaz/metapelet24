@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { buildWhatsAppUrl } from "@/lib/constants";
 import { BRAND, LICENSE } from "./content";
-import { CallButton, MobileCallBar, WhatsAppLink } from "./actions";
+import { CallButton, MobileCallBar, TrackedPhoneLink, WhatsAppLink } from "./actions";
 import { IconCheck, IconDocument, IconHands, IconHome, IconPerson, IconPhone, IconRefresh } from "./icons";
 import SecondFamilyForm from "./SecondFamilyForm";
 import SecondFamilyVideo from "./SecondFamilyVideo";
@@ -37,7 +37,7 @@ const warm = {
 
 export default function SecondFamily() {
   return (
-    <BrandRoot>
+    <BrandRoot phoneDisplay={SECOND_FAMILY_PHONE_DISPLAY}>
       <div style={warm}>
         <div className="bg-(--nc-ink) text-white">
           <p className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-5 py-2 text-[12.5px] lg:px-8">
@@ -83,15 +83,15 @@ export default function SecondFamily() {
                     <a href="#packages" className="text-[15px] font-semibold text-(--nc-navy) underline decoration-(--nc-line) underline-offset-4 hover:decoration-(--nc-navy)">
                       קבלו פרטים על המסלולים
                     </a>
-                    <WhatsAppLink message={SECOND_FAMILY_WHATSAPP} />
+                    <WhatsAppLink location="hero" message={SECOND_FAMILY_WHATSAPP} />
                   </div>
                 </div>
 
                 <div className="mt-3 flex items-center justify-between gap-3 text-[13px] text-(--nc-muted) lg:hidden">
-                  <a href={SECOND_FAMILY_PHONE_HREF} className="font-semibold text-(--nc-teal) underline underline-offset-4">
+                  <TrackedPhoneLink href={SECOND_FAMILY_PHONE_HREF} clickLocation="hero-mobile" className="font-semibold text-(--nc-teal) underline underline-offset-4">
                     או התקשרו: {SECOND_FAMILY_PHONE_DISPLAY}
-                  </a>
-                  <WhatsAppLink message={SECOND_FAMILY_WHATSAPP} className="!text-[13px]" />
+                  </TrackedPhoneLink>
+                  <WhatsAppLink location="hero-mobile" message={SECOND_FAMILY_WHATSAPP} className="!text-[13px]" />
                 </div>
               </div>
               <div className="mt-6 lg:col-span-6 lg:mt-0">
@@ -108,7 +108,7 @@ export default function SecondFamily() {
                     alt={SECOND_FAMILY_IMAGES.alt}
                     mobile={SECOND_FAMILY_IMAGES.mobile}
                     desktop={SECOND_FAMILY_IMAGES.desktop}
-                    sizes="(min-width: 1024px) 560px, 100vw"
+                    sizes="(max-width: 767px) 420px, (max-width: 1023px) 768px, 720px"
                     eager
                   />
                 </div>
@@ -167,7 +167,7 @@ export default function SecondFamily() {
                   </li>
                 ))}
               </ul>
-              <CallButton {...familyPhone} label="בואו נדבר על מה שההורים שלכם צריכים" size="lg" className="mt-7 !h-auto min-h-14 py-3 lg:max-w-[34rem]" />
+              <CallButton {...familyPhone} location="mid" label="בואו נדבר על מה שההורים שלכם צריכים" size="lg" className="mt-7 !h-auto min-h-14 py-3 lg:max-w-[34rem]" />
             </div>
           </section>
 
@@ -193,7 +193,7 @@ export default function SecondFamily() {
                   </article>
                 ))}
               </div>
-              <CallButton {...familyPhone} label="בואו נתאים להורים שלכם את המסלול הנכון" size="lg" className="mt-6 !h-auto min-h-14 py-3 lg:max-w-[36rem]" />
+              <CallButton {...familyPhone} location="packages" label="בואו נתאים להורים שלכם את המסלול הנכון" size="lg" className="mt-6 !h-auto min-h-14 py-3 lg:max-w-[36rem]" />
             </div>
           </section>
 
@@ -227,7 +227,7 @@ export default function SecondFamily() {
           <section className="bg-(--sf-ivory)">
             <div className="mx-auto grid max-w-[1240px] lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <CroppedImage alt={SECOND_FAMILY_IMAGES.alt} mobile={SECOND_FAMILY_IMAGES.desktop} sizes="(min-width: 1024px) 720px, 100vw" />
+                <CroppedImage alt={SECOND_FAMILY_IMAGES.alt} mobile={SECOND_FAMILY_IMAGES.desktop} sizes="(max-width: 767px) 420px, (max-width: 1023px) 768px, 720px" />
               </div>
               <div className="px-5 py-8 lg:col-span-5 lg:px-12">
                 <h2 className="text-[24px] font-bold leading-snug lg:text-[32px]">לא רק ביקור. קשר אנושי שממשיך גם אחריו.</h2>
@@ -254,8 +254,8 @@ export default function SecondFamily() {
               <div className="lg:col-span-6">
                 <h2 className="text-[27px] font-bold leading-tight lg:text-[40px]">רוצים לדעת שיש מי שדואג להורים שלכם?</h2>
                 <p className="mt-3 text-[16px] leading-relaxed text-white/80 lg:text-[18px]">השאירו פרטים ונחזור אליכם כדי להתאים למשפחה את הליווי הנכון.</p>
-                <CallButton {...familyPhone} label="דברו איתנו על ההורים שלכם" size="lg" className="mt-6 !h-auto min-h-14 py-3 lg:max-w-[30rem]" />
-                <WhatsAppLink message={SECOND_FAMILY_WHATSAPP} tone="light" className="mt-4" />
+                <CallButton {...familyPhone} location="close" label="דברו איתנו על ההורים שלכם" size="lg" className="mt-6 !h-auto min-h-14 py-3 lg:max-w-[30rem]" />
+                <WhatsAppLink location="close" message={SECOND_FAMILY_WHATSAPP} tone="light" className="mt-4" />
                 <p className="mt-6 text-[13px] text-white/60">
                   {BRAND.name}. {LICENSE.privateNote}
                 </p>

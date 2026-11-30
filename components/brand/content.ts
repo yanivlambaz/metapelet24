@@ -1,5 +1,6 @@
 import { LICENSE_NUMBER, LICENSE_URL } from "@/components/LicenseBanner";
 import { COMPANY_ADDRESS_DISPLAY, PHONE_DISPLAY } from "@/lib/constants";
+import { PRICE_FROM_TEXT } from "@/lib/cro/settings";
 
 export const BRAND = {
   name: "המרכז הארצי לשירותי מטפלים",
@@ -55,6 +56,12 @@ export const PROMISE_LEDGER = [
     title: "פריסה ארצית",
     line: `${PROMISES.coverage}.`,
   },
+  {
+    id: "sameDay",
+    title: "שיבוץ באותו יום",
+    // TODO: לאשר נוסח
+    line: "אחרי שיחה עם רכז שירות, ולפי זמינות מטפלים באזור.",
+  },
 ] as const;
 
 export type PromiseId = (typeof PROMISE_LEDGER)[number]["id"];
@@ -66,7 +73,7 @@ export const SITUATIONS = [
   { id: "elderly", title: "ההורה צריך עזרה יומיומית בבית", tag: "טיפול בהורה מבוגר", href: "/services/elderly" },
   { id: "night", title: "מישהו צריך להיות ער בלילה", tag: "השגחת לילה", href: "/services/night-caregiver" },
   { id: "dementia", title: "אלצהיימר או דמנציה", tag: "ליווי מותאם", href: "/services/dementia" },
-  { id: "replacement", title: "המטפל הקבוע לא זמין", tag: "מטפל מחליף", href: null },
+  { id: "replacement", title: "המטפל הקבוע לא זמין", tag: "מטפל מחליף", href: "/services/substitute-caregiver" },
 ] as const;
 
 export type SituationId = (typeof SITUATIONS)[number]["id"];
@@ -104,7 +111,7 @@ const FAQ_AREAS: FaqItem = {
 
 const FAQ_PRICE: FaqItem = {
   q: "כמה זה עולה?",
-  a: "המחיר תלוי בסוג הטיפול, במספר השעות ובמקום. תקבלו הצעה ברורה בטלפון, לפני כל התחייבות.",
+  a: `המחיר תלוי בסוג הטיפול, במספר השעות ובמקום. תקבלו הצעה ברורה בטלפון, לפני כל התחייבות. ${PRICE_FROM_TEXT}`,
 };
 
 const FAQ_TALK_FIRST: FaqItem = {

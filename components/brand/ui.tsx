@@ -2,7 +2,10 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { getImageProps } from "next/image";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
-import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, PHONE_HREF } from "@/lib/constants";
+import JsonLd from "@/components/JsonLd";
+import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, PHONE_DISPLAY, PHONE_HREF } from "@/lib/constants";
+import { localBusinessSchema } from "@/lib/schema";
+import { TrackedPhoneLink, TrackedWhatsAppLink } from "./actions";
 import { cities } from "@/lib/data/cities";
 import { services } from "@/lib/data/services";
 import { CallbackProvider } from "./CallbackProvider";
@@ -25,13 +28,14 @@ const theme = {
   fontFamily: "var(--font-brand), system-ui, sans-serif",
 } as CSSProperties;
 
-export function BrandRoot({ children }: { children: ReactNode }) {
+export function BrandRoot({ children, phoneDisplay = PHONE_DISPLAY }: { children: ReactNode; phoneDisplay?: string }) {
   return (
     <div
       dir="rtl"
       style={theme}
       className={`${brandFont.variable} min-h-screen overflow-x-clip bg-white text-(--nc-ink) text-pretty antialiased [&_h2]:text-balance`}
     >
+      <JsonLd data={localBusinessSchema({ telephone: phoneDisplay })} />
       <CallbackProvider>{children}</CallbackProvider>
     </div>
   );
@@ -44,11 +48,11 @@ export function Wordmark({ tone = "dark", size = "header" }: { tone?: "dark" | "
   const main = size === "header" ? "text-[17px] min-[390px]:text-[18px] lg:text-[22px]" : "text-[20px]";
   const sub = size === "header" ? "text-[11.5px] min-[390px]:text-[12px] lg:text-[13px]" : "text-[13px]";
   return (
-    <span className="inline-flex flex-col leading-none">
-      <span className={`${main} font-bold tracking-[-0.03em] ${tone === "dark" ? "text-(--nc-ink)" : "text-white"}`}>
+    <span className="inline-flex flex-col gap-1 leading-tight">
+      <span className={`block whitespace-nowrap ${main} font-bold tracking-[-0.03em] ${tone === "dark" ? "text-(--nc-ink)" : "text-white"}`}>
         {BRAND.short}
       </span>
-      <span className={`${sub} mt-[5px] font-medium tracking-[0.06em] ${tone === "dark" ? "text-(--nc-muted)" : "text-white/75"}`}>
+      <span className={`block whitespace-nowrap ${sub} font-medium tracking-[0.06em] ${tone === "dark" ? "text-(--nc-muted)" : "text-white/75"}`}>
         {BRAND.descriptor}
       </span>
     </span>
@@ -216,7 +220,7 @@ export function CroppedImage({
 }) {
   const common = eager
     ? { alt, sizes, loading: "eager" as const, fetchPriority: "high" as const }
-    : { alt, sizes, loading: "lazy" as const };
+    : { alt, sizes, loading: "lazy" as const, fetchPriority: "auto" as const };
   const {
     props: { srcSet: desktopSrcSet },
   } = getImageProps({ ...common, src: desktop.src, width: desktop.width, height: desktop.height });
@@ -317,18 +321,22 @@ export function BrandFooter({
 
           <div className={variant === "full" ? "lg:col-span-3" : "lg:col-span-4 lg:col-start-9"}>
             <p className="text-[13px] font-semibold text-white/55">יצירת קשר</p>
-            <a href={phoneHref} dir="ltr" className="mt-2 block text-right text-[22px] font-bold tabular-nums text-white">
+            <TrackedPhoneLink
+              href={phoneHref}
+              clickLocation="footer"
+              dir="ltr"
+              className="mt-2 block text-right text-[22px] font-bold tabular-nums text-white"
+            >
               {phoneDisplay}
-            </a>
-            <a
+            </TrackedPhoneLink>
+            <TrackedWhatsAppLink
               href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              clickLocation="footer"
               className="mt-1 inline-flex items-center gap-1.5 text-[14px] text-white/85 underline decoration-white/30 underline-offset-4 hover:text-white"
             >
               <IconWhatsApp className="h-4 w-4 text-[#25D366]" />
               WhatsApp
-            </a>
+            </TrackedWhatsAppLink>
             <p className="mt-3 text-[14px] text-white/75">{CONTACT.address}</p>
             {variant === "minimal" && (
               <Link href="/" className="mt-4 inline-block text-[14px] font-semibold text-white underline decoration-white/40 underline-offset-4">

@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { buildWhatsAppUrl } from "@/lib/constants";
 import { submitLead } from "@/lib/leads/submit-lead";
-import { trackLeadEvent } from "@/lib/leads/track";
+import { formLocationFromId, trackGenerateLead, trackLeadEvent } from "@/lib/leads/track";
 
 /** CRM-facing message intros. Changing these changes what the CRM and WhatsApp receive. */
 export const LEAD_MESSAGE_INTRO = {
@@ -121,6 +121,7 @@ export function useQuickLeadForm({
       setSubmitted(true);
       setStatus({ state: "idle" });
       trackLeadEvent("lead_form_success", { formType, formId });
+      trackGenerateLead(formLocationFromId(formId, formType));
       if (openWhatsApp) openWhatsAppWindow(message);
       onSuccess?.();
     } catch (error) {

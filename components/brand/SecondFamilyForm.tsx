@@ -5,9 +5,16 @@ import Link from "next/link";
 import { submitLead } from "@/lib/leads/submit-lead";
 import { buildWhatsAppUrl } from "@/lib/constants";
 import { isValidPhone, phoneDigits } from "@/lib/leads/use-lead-forms";
-import { trackLeadEvent } from "@/lib/leads/track";
+import { trackGenerateLead, trackLeadEvent, trackPhoneClick, trackWhatsappClick } from "@/lib/leads/track";
+import { SECOND_FAMILY_CALLBACK_LINE } from "@/lib/cro/settings";
 import { IconCheck } from "./icons";
-import { SECOND_FAMILY_CRM_INTRO, SECOND_FAMILY_FORM_TYPE, SECOND_FAMILY_WHATSAPP } from "./second-family-copy";
+import {
+  SECOND_FAMILY_CRM_INTRO,
+  SECOND_FAMILY_FORM_TYPE,
+  SECOND_FAMILY_PHONE_DISPLAY,
+  SECOND_FAMILY_PHONE_HREF,
+  SECOND_FAMILY_WHATSAPP,
+} from "./second-family-copy";
 
 const FIELD =
   "h-12 w-full rounded-[4px] border border-(--nc-line) bg-white px-3.5 text-[16px] text-(--nc-ink) outline-none focus:border-(--nc-teal) focus:ring-2 focus:ring-(--nc-teal)/20";
@@ -58,6 +65,7 @@ export default function SecondFamilyForm({ formId = "sf-lead-form" }: { formId?:
       });
       setSubmitted(true);
       trackLeadEvent("lead_form_success", { formType: SECOND_FAMILY_FORM_TYPE, formId });
+      trackGenerateLead(formId.includes("final") ? "footer" : formId.includes("hero") ? "hero" : "mid");
     } catch (err) {
       setError(err instanceof Error ? err.message : "שליחת הפרטים נכשלה. נסו שוב בעוד רגע.");
       trackLeadEvent("lead_form_error", { formType: SECOND_FAMILY_FORM_TYPE, formId });
@@ -73,13 +81,21 @@ export default function SecondFamilyForm({ formId = "sf-lead-form" }: { formId?:
           <IconCheck className="h-5 w-5 text-(--nc-teal)" stroke={2.2} />
           קיבלנו את הפרטים. נחזור אליכם לגבי משפחה שנייה.
         </p>
-        <p className="mt-1 text-[14px] text-(--nc-muted)">רכז שירות יחזור אליכם לשיחה ראשונית ללא התחייבות.</p>
+        {/* TODO: לאשר נוסח */}
+        <p className="mt-1 text-[14px] text-(--nc-muted)">תודה. נחזור אליכם. אפשר גם להתקשר עכשיו.</p>
+        <a
+          href={SECOND_FAMILY_PHONE_HREF}
+          onClick={() => trackPhoneClick("form-success")}
+          className="mt-3 inline-flex text-[15px] font-semibold text-(--nc-ink) underline underline-offset-4"
+        >
+          התקשרו עכשיו <span dir="ltr" className="mr-1 tabular-nums">{SECOND_FAMILY_PHONE_DISPLAY}</span>
+        </a>
         <a
           href={buildWhatsAppUrl(SECOND_FAMILY_WHATSAPP)}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackLeadEvent("whatsapp_click", { source: "second-family-success" })}
-          className="mt-3 inline-flex text-[14px] font-semibold text-(--nc-ink) underline underline-offset-4"
+          onClick={() => trackWhatsappClick("form-success")}
+          className="mt-2 inline-flex text-[14px] font-semibold text-(--nc-ink) underline underline-offset-4"
         >
           אפשר גם להוסיף פרטים ב־WhatsApp
         </a>
@@ -134,6 +150,7 @@ export default function SecondFamilyForm({ formId = "sf-lead-form" }: { formId?:
         >
           {loading ? "שולח..." : "השאירו פרטים על משפחה שנייה"}
         </button>
+        <p className="text-[12.5px] leading-relaxed text-(--nc-muted)">{SECOND_FAMILY_CALLBACK_LINE}</p>
       </div>
       {error ? (
         <p role="alert" className="mt-2.5 rounded-[4px] border border-[#E7B4B4] bg-[#FBEDED] px-3 py-2 text-[13px] font-semibold text-[#8A1C1C]">

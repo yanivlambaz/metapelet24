@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PHONE_HREF } from "@/lib/constants";
+import { trackPhoneClick } from "@/lib/leads/track";
 import { BRAND, CONTACT, PROMISES } from "./content";
 import { IconClose, IconMenu, IconPhone } from "./icons";
 import { Wordmark } from "./ui";
@@ -54,12 +55,13 @@ export default function BrandHeader({
         <div className="hidden items-center gap-5 lg:flex">
           <div className="text-left leading-tight">
             <p className="text-[12px] font-medium text-(--nc-muted)">{PROMISES.human}</p>
-            <a href={phoneHref} dir="ltr" className="text-[22px] font-bold tabular-nums text-(--nc-ink)">
+            <a href={phoneHref} dir="ltr" onClick={() => trackPhoneClick("header")} className="text-[22px] font-bold tabular-nums text-(--nc-ink)">
               {phoneDisplay}
             </a>
           </div>
           <a
             href={phoneHref}
+            onClick={() => trackPhoneClick("header-call")}
             aria-label={`התקשרו: ${phoneDisplay}`}
             className="flex h-12 items-center gap-2 rounded-[4px] bg-(--nc-teal) px-5 text-[15px] font-semibold text-white hover:bg-(--nc-teal-dark)"
           >

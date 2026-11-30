@@ -24,6 +24,8 @@ export type CallbackOpenOptions = {
   intro?: string;
   city?: string;
   careType?: string;
+  phoneHref?: string;
+  phoneDisplay?: string;
 };
 
 type CallbackContextValue = {
@@ -142,6 +144,8 @@ export function CallbackProvider({ children }: { children: ReactNode }) {
                 buttonLabel={options.buttonLabel || "חזרו אליי"}
                 city={options.city}
                 careType={options.careType}
+                phoneHref={options.phoneHref}
+                phoneDisplay={options.phoneDisplay}
                 openWhatsApp={false}
                 onSuccess={() => setTimeout(close, 2200)}
               />

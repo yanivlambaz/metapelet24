@@ -3,7 +3,7 @@ import Image from "next/image";
 import { PHONE_HREF } from "@/lib/constants";
 import { cities } from "@/lib/data/cities";
 import BrandHeader from "./BrandHeader";
-import { CallButton, MobileCallBar, WhatsAppLink } from "./actions";
+import { CallButton, MobileCallBar, TrackedPhoneLink, WhatsAppLink } from "./actions";
 import { ContextualCallback } from "./ContextualCallback";
 import {
   COVERAGE_HEADLINE,
@@ -32,6 +32,8 @@ import {
   IconRefresh,
 } from "./icons";
 import { LeadCaptureCard } from "./lead-forms";
+import { Reviews } from "./Reviews";
+import { TRUST_STATS } from "@/lib/cro/settings";
 import { SECOND_FAMILY_IMAGES } from "./second-family-copy";
 import {
   BrandFooter,
@@ -49,6 +51,7 @@ const PROMISE_ICONS: Record<PromiseId, typeof IconClock> = {
   human: IconPerson,
   urgent: IconClock,
   coverage: IconMap,
+  sameDay: IconCheck,
 };
 
 const SITUATION_ICONS: Record<SituationId, typeof IconClock> = {
@@ -119,6 +122,7 @@ export default function BrandHome() {
                   formType="home-hero"
                   className="!p-4 shadow-sm"
                   description="השאירו שם ומספר — רכז שירות אנושי יחזור אליכם."
+                  showPrice
                 />
               </div>
 
@@ -126,18 +130,19 @@ export default function BrandHome() {
                 <CallButton id="hero-call" size="lg" label="צריכים מטפלת? דברו איתנו" />
                 <div className="mt-3 flex items-center justify-between gap-3 text-[14px] text-(--nc-muted)">
                   <span>עונה לכם אדם, לא מרכזייה</span>
-                  <WhatsAppLink className="!text-[14px]" />
+                  <WhatsAppLink location="hero" className="!text-[14px]" />
                 </div>
               </div>
 
               <div className="mt-5 flex items-center justify-between gap-3 text-[13px] text-(--nc-muted) lg:hidden">
-                <a
+                <TrackedPhoneLink
                   href={PHONE_HREF}
+                  clickLocation="hero-mobile"
                   className="font-semibold text-(--nc-teal) underline decoration-(--nc-teal)/40 underline-offset-4"
                 >
                   או התקשרו עכשיו
-                </a>
-                <WhatsAppLink className="!text-[13px]" />
+                </TrackedPhoneLink>
+                <WhatsAppLink location="hero-mobile" className="!text-[13px]" />
               </div>
 
               <div className="mt-8 hidden lg:block">
@@ -148,20 +153,22 @@ export default function BrandHome() {
             {/* LEFT: desktop form + imagery */}
             <div className="mt-6 lg:col-span-6 lg:mt-0">
               <div className="hidden lg:block">
-                <LeadCaptureCard formId="home-hero-desktop" formType="home-hero" />
+                <LeadCaptureCard formId="home-hero-desktop" formType="home-hero" showPrice />
               </div>
               <div className="-mx-5 mt-5 lg:mx-0 lg:mt-6">
                 <CroppedImage
                   alt={IMAGES.heroAlt}
                   mobile={IMAGES.heroMobile}
                   desktop={IMAGES.heroDesktop}
-                  sizes="(min-width: 1024px) 560px, 100vw"
+                  sizes="(max-width: 767px) 420px, (max-width: 1023px) 768px, 720px"
                   eager
                 />
               </div>
             </div>
           </div>
         </section>
+
+        <Reviews />
 
         {/* PROMISES — mobile */}
         <section aria-label="מה חשוב לדעת" className={`${SECTION} mt-7 lg:hidden`}>
@@ -184,9 +191,9 @@ export default function BrandHome() {
                 const body = (
                   <>
                     <Icon className="h-6 w-6 shrink-0 text-(--nc-navy) lg:h-7 lg:w-7" />
-                    <span className="flex-1">
+                    <span className="flex min-w-0 flex-1 flex-col gap-1">
                       <span className="block text-[16.5px] font-semibold leading-snug lg:text-[19px]">{s.title}</span>
-                      <span className="block text-[14px] font-medium text-(--nc-teal) lg:mt-1 lg:text-[15px]">{s.tag}</span>
+                      <span className="block text-[14px] font-medium leading-snug text-(--nc-teal) lg:text-[15px]">{s.tag}</span>
                     </span>
                   </>
                 );
@@ -255,7 +262,7 @@ export default function BrandHome() {
               <CroppedImage
                 alt={IMAGES.humanAlt}
                 mobile={IMAGES.human}
-                sizes="(min-width: 1024px) 720px, 100vw"
+                sizes="(max-width: 767px) 420px, (max-width: 1023px) 768px, 720px"
               />
             </div>
             <div className="px-5 py-9 lg:col-span-5 lg:px-14 lg:py-12">
@@ -271,6 +278,7 @@ export default function BrandHome() {
               <p className="mt-3 text-[14.5px] leading-relaxed text-(--nc-muted) lg:text-[15.5px] lg:text-white/65">
                 אחרי שליחת הפרטים: רכז חוזר אליכם, שואל מה קרה ואיפה המטופל, ומציע אפשרויות לפי הזמינות באזור — בלי התחייבות בשיחה הראשונה.
               </p>
+              {TRUST_STATS ? <p className="mt-4 text-[15px] font-semibold">{TRUST_STATS}</p> : null}
             </div>
           </div>
         </section>
@@ -330,9 +338,9 @@ export default function BrandHome() {
               </ul>
               <p className="mt-4 text-[14.5px] text-(--nc-muted)">
                 לא מצאתם את האזור שלכם?{" "}
-                <a href={PHONE_HREF} className="font-semibold text-(--nc-ink) underline decoration-(--nc-line) underline-offset-4 hover:decoration-(--nc-ink)">
+                <TrackedPhoneLink href={PHONE_HREF} clickLocation="coverage" className="font-semibold text-(--nc-ink) underline decoration-(--nc-line) underline-offset-4 hover:decoration-(--nc-ink)">
                   התקשרו ונבדוק זמינות
-                </a>
+                </TrackedPhoneLink>
               </p>
             </div>
           </div>
@@ -371,7 +379,7 @@ export default function BrandHome() {
                 alt={SECOND_FAMILY_IMAGES.alt}
                 width={SECOND_FAMILY_IMAGES.desktop.width}
                 height={SECOND_FAMILY_IMAGES.desktop.height}
-                sizes="(min-width: 1024px) 45vw, 100vw"
+                sizes="(max-width: 767px) 420px, (max-width: 1023px) 768px, 720px"
                 className="order-2 mt-4 h-auto w-full rounded-[4px] lg:mt-0"
               />
             </div>
@@ -399,8 +407,8 @@ export default function BrandHome() {
               <p className="mt-2.5 text-[16px] text-white/75 lg:mt-4 lg:text-[18px]">
                 שם ומספר מספיקים. רכז שירות יבין את הצורך ויבדוק אפשרויות מתאימות. שיחה ראשונית ללא התחייבות.
               </p>
-              <CallButton size="lg" className="mt-6 lg:mt-9 lg:max-w-[30rem]" label="התקשרו עכשיו" />
-              <WhatsAppLink tone="light" className="mt-4" />
+              <CallButton location="close" size="lg" className="mt-6 lg:mt-9 lg:max-w-[30rem]" label="התקשרו עכשיו" />
+              <WhatsAppLink location="close" tone="light" className="mt-4" />
               <a
                 href={LICENSE.url}
                 target="_blank"

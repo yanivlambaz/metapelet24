@@ -53,6 +53,8 @@ export function LocalHero({
   careType,
   formTitle = "מחפשים מטפל או מטפלת באזור שלכם?",
   formDescription = "השאירו שם ומספר טלפון, ורכז שירות יחזור אליכם לבירור הצרכים והתאמת מטפל.",
+  buttonLabel,
+  showPrice = false,
 }: {
   kicker: string;
   title: string;
@@ -63,6 +65,8 @@ export function LocalHero({
   careType?: string;
   formTitle?: string;
   formDescription?: string;
+  buttonLabel?: string;
+  showPrice?: boolean;
 }) {
   return (
     <section className="border-b border-(--nc-line)">
@@ -82,20 +86,22 @@ export function LocalHero({
               description={formDescription}
               city={city}
               careType={careType}
+              buttonLabel={buttonLabel}
+              showPrice={showPrice}
             />
           </div>
 
           <div className="mt-5 hidden lg:block lg:max-w-[30rem]">
-            <CallButton id="hero-call" size="lg" label="צריכים מטפלת? דברו איתנו" />
+            <CallButton id="hero-call" location="hero" size="lg" label="צריכים מטפלת? דברו איתנו" />
             <div className="mt-2.5 flex items-center justify-between gap-3 text-[13px] text-(--nc-muted)">
               <span>{PROMISES.human}</span>
-              <WhatsAppLink message={whatsappMessage} />
+              <WhatsAppLink location="hero" message={whatsappMessage} />
             </div>
           </div>
 
           <div className="mt-3 flex items-center justify-between gap-3 text-[13px] text-(--nc-muted) lg:hidden">
             <span>{PROMISES.human}</span>
-            <WhatsAppLink message={whatsappMessage} />
+            <WhatsAppLink location="hero-mobile" message={whatsappMessage} />
           </div>
         </div>
 
@@ -108,6 +114,8 @@ export function LocalHero({
               description={formDescription}
               city={city}
               careType={careType}
+              buttonLabel={buttonLabel}
+              showPrice={showPrice}
             />
           </div>
           <div className="-mx-5 mt-5 lg:mx-0 lg:mt-5">
@@ -122,6 +130,33 @@ export function LocalHero({
         </div>
       </div>
     </section>
+  );
+}
+
+export function IncludedExcluded({ included, excluded }: { included: string[]; excluded: string[] }) {
+  return (
+    <div className="grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 className="text-[22px] font-bold">מה כלול</h2>
+        <ul className="mt-3 border-t border-(--nc-line)">
+          {included.map((item) => (
+            <li key={item} className="border-b border-(--nc-line) py-3 text-[15.5px] leading-relaxed">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 className="text-[22px] font-bold">מה לא כלול</h2>
+        <ul className="mt-3 border-t border-(--nc-line)">
+          {excluded.map((item) => (
+            <li key={item} className="border-b border-(--nc-line) py-3 text-[15.5px] leading-relaxed text-(--nc-muted)">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
@@ -270,9 +305,9 @@ export function LocalClose({
             <p className="mt-3 text-[16px] leading-relaxed text-white/75">
               שם ומספר טלפון מספיקים. רכז שירות יבין את הצורך ויבדוק אפשרויות — ללא התחייבות.
             </p>
-            <CallButton className="mt-6" />
+            <CallButton location="close" className="mt-6" />
             <div className="mt-4">
-              <WhatsAppLink tone="light" message={whatsappMessage} />
+              <WhatsAppLink location="close" tone="light" message={whatsappMessage} />
             </div>
           </div>
           <div className="mt-8 lg:col-span-7 lg:mt-0">

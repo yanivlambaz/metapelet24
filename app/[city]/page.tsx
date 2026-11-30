@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { BrandFrame, LocalClose, LocalHero, LocalStory, PlaceList, RelatedLinks, RuledFacts } from "@/components/brand/BrandLocal";
+import { BrandFrame, IncludedExcluded, LocalClose, LocalHero, LocalStory, PlaceList, RelatedLinks, RuledFacts } from "@/components/brand/BrandLocal";
 import { LICENSE, PROMISES } from "@/components/brand/content";
+import { cityExtraFaqs, cityScope, citySituationH1 } from "@/lib/data/service-cro";
 import { citySlugs, cities, getCity } from "@/lib/data/cities";
 import { services } from "@/lib/data/services";
 import { localBusinessSchema, faqSchema } from "@/lib/schema";
@@ -43,6 +44,8 @@ export default async function CityPage({ params }: PageProps) {
   const city = getCity(slug);
   if (!city) notFound();
 
+  const scope = cityScope(city.name);
+  const extraFaqs = cityExtraFaqs(city.name);
   const pageUrl = `${SITE_URL}/${slug}`;
   const others = Object.values(cities)
     .filter((item) => item.slug !== city.slug)
@@ -51,17 +54,24 @@ export default async function CityPage({ params }: PageProps) {
 
   return (
     <BrandFrame>
-      <JsonLd data={[localBusinessSchema({ city: city.name, url: pageUrl }), faqSchema(city.faqs)]} />
+      <JsonLd data={[localBusinessSchema({ city: city.name, url: pageUrl }), faqSchema([...city.faqs, ...extraFaqs])]} />
       <main>
         <LocalHero
           kicker={`${LICENSE.statement} · רישיון ${LICENSE.number}`}
-          title={`מטפלת פרטית ב${city.name}`}
+          title={citySituationH1(city.name)}
           lede={`${PROMISES.human}. ${PROMISES.urgent}, ${PROMISES.urgentQualifier}.`}
           formType={`city-${city.slug}`}
           city={city.name}
           formTitle={`מחפשים מטפל או מטפלת ב${city.name}?`}
           formDescription="השאירו שם ומספר טלפון, ורכז שירות יחזור אליכם לבדיקת זמינות באזור."
+          buttonLabel={`בדקו זמינות ב${city.name}`}
+          showPrice
         />
+        <section className="bg-white">
+          <div className="mx-auto max-w-[820px] px-5 py-8 lg:max-w-[1100px] lg:px-8">
+            <IncludedExcluded included={scope.included} excluded={scope.excluded} />
+          </div>
+        </section>
         <section className="bg-white">
           <div className="mx-auto max-w-[820px] px-5 py-8 lg:max-w-[1100px] lg:px-8">
             <RuledFacts
@@ -83,7 +93,7 @@ export default async function CityPage({ params }: PageProps) {
           city={city.name}
           callbackHeading={`רוצים לבדוק זמינות ב${city.name}?`}
           callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור — שיחה אנושית, לא בדיקה אוטומטית."
-          callbackCta="בדקו זמינות עם רכז שירות"
+          callbackCta={`בדקו זמינות ב${city.name}`}
         />
         <PlaceList
           title={`שכונות ואזורים ב${city.name}`}
@@ -94,7 +104,7 @@ export default async function CityPage({ params }: PageProps) {
         <RelatedLinks title="ערים נוספות" links={others} />
         <LocalClose
           heading={`שאלות על טיפול ב${city.name}`}
-          faqs={city.faqs.map((item) => ({ q: item.question, a: item.answer }))}
+          faqs={[...city.faqs, ...extraFaqs].map((item) => ({ q: item.question, a: item.answer }))}
           defaultCity={city.name}
           formType={`city-${city.slug}-final`}
           formTitle={`מחפשים מטפל או מטפלת ב${city.name}?`}

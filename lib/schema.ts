@@ -20,6 +20,7 @@ export function postalAddressSchema() {
 export function localBusinessSchema(options?: {
   city?: string;
   url?: string;
+  telephone?: string;
 }) {
   const url = options?.url ?? SITE_URL;
 
@@ -29,7 +30,7 @@ export function localBusinessSchema(options?: {
     name: SITE_NAME,
     description: SITE_TAGLINE,
     url,
-    telephone: PHONE_DISPLAY,
+    telephone: options?.telephone ?? PHONE_DISPLAY,
     address: postalAddressSchema(),
     openingHours: "Mo-Su 00:00-23:59",
     priceRange: "$$",

@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import CookieConsent from "@/components/CookieConsent";
 import { PHONE_DISPLAY, SITE_URL } from "@/lib/constants";
 import { layoutFaqs } from "@/lib/data/seo-faq";
-import { faqSchema, localBusinessSchema } from "@/lib/schema";
+import { faqSchema } from "@/lib/schema";
 import "./globals.css";
 
 const heebo = Heebo({
@@ -70,7 +70,7 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl" className={`${heebo.variable} h-full scroll-smooth`}>
       <head>
-        <JsonLd data={[localBusinessSchema(), faqSchema(layoutFaqs)]} />
+        <JsonLd data={faqSchema(layoutFaqs)} />
         <Script
           id="gtm-script"
           strategy="afterInteractive"

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, PHONE_HREF } from "@/lib/constants";
-import { trackLeadEvent } from "@/lib/leads/track";
+import { trackPhoneClick, trackWhatsappClick } from "@/lib/leads/track";
 import { useOptionalCallbackModal } from "./CallbackProvider";
 import { CONTACT } from "./content";
 import { IconPhone, IconWhatsApp } from "./icons";
@@ -16,6 +16,7 @@ export function CallButton({
   className = "",
   phoneHref = PHONE_HREF,
   phoneDisplay = CONTACT.phone,
+  location,
 }: {
   id?: string;
   label?: string;
@@ -23,6 +24,7 @@ export function CallButton({
   className?: string;
   phoneHref?: string;
   phoneDisplay?: string;
+  location?: string;
 }) {
   const h = size === "lg" ? "h-14 px-5 text-[17px] lg:h-16 lg:px-7 lg:text-[19px]" : "h-14 px-5 text-[17px]";
   return (
@@ -30,7 +32,7 @@ export function CallButton({
       id={id}
       href={phoneHref}
       aria-label={`${label}: ${phoneDisplay}`}
-      onClick={() => trackLeadEvent("phone_click", { source: id || "call-button" })}
+      onClick={() => trackPhoneClick(location || id || "call-button")}
       className={`flex w-full items-center justify-between gap-4 rounded-[4px] bg-(--nc-teal) ${h} font-semibold text-white transition-colors hover:bg-(--nc-teal-dark) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nc-teal) ${className}`}
     >
       <span className="flex min-w-0 items-center gap-2.5">
@@ -44,21 +46,63 @@ export function CallButton({
   );
 }
 
+export function TrackedPhoneLink({
+  href,
+  clickLocation,
+  className = "",
+  children,
+  dir,
+  ariaLabel,
+}: {
+  href: string;
+  clickLocation: string;
+  className?: string;
+  children: ReactNode;
+  dir?: "ltr" | "rtl";
+  ariaLabel?: string;
+}) {
+  return (
+    <a href={href} dir={dir} aria-label={ariaLabel} className={className} onClick={() => trackPhoneClick(clickLocation)}>
+      {children}
+    </a>
+  );
+}
+
+export function TrackedWhatsAppLink({
+  href,
+  clickLocation,
+  className = "",
+  children,
+}: {
+  href: string;
+  clickLocation: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className} onClick={() => trackWhatsappClick(clickLocation)}>
+      {children}
+    </a>
+  );
+}
+
 export function WhatsAppLink({
   tone = "dark",
   className = "",
   message = DEFAULT_WHATSAPP_MESSAGE,
+  location = "whatsapp-link",
 }: {
   tone?: "dark" | "light";
   className?: string;
   message?: string;
+  location?: string;
 }) {
   return (
     <a
       href={buildWhatsAppUrl(message)}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackLeadEvent("whatsapp_click", { source: "whatsapp-link" })}
+      onClick={() => trackWhatsappClick(location)}
       className={`inline-flex items-center gap-1.5 text-[14px] font-semibold underline underline-offset-4 ${
         tone === "dark"
           ? "text-(--nc-ink) decoration-(--nc-line) hover:decoration-(--nc-ink)"
@@ -136,9 +180,11 @@ export function MobileCallBar({
                   description:
                     callbackDescription ||
                     "רכז שירות אנושי יחזור אליכם כדי להבין את הצורך ולסייע בהתאמת מטפל או מטפלת.",
-                  buttonLabel: callbackButtonLabel || "חזרו אליי",
-                  intro,
-                })
+              buttonLabel: callbackButtonLabel || "חזרו אליי",
+              intro,
+              phoneHref,
+              phoneDisplay,
+            })
               }
               className="flex h-12 min-w-0 flex-1 items-center justify-center rounded-[4px] bg-(--nc-ink) px-3 text-[14px] font-semibold leading-none text-white"
             >
@@ -147,7 +193,7 @@ export function MobileCallBar({
             <a
               href={phoneHref}
               aria-label={`התקשרו עכשיו: ${phoneDisplay}`}
-              onClick={() => trackLeadEvent("phone_click", { source: "mobile-sticky" })}
+              onClick={() => trackPhoneClick("mobile-sticky")}
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[4px] bg-(--nc-teal) text-white"
             >
               <IconPhone className="h-5 w-5" stroke={1.9} />
@@ -157,7 +203,7 @@ export function MobileCallBar({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="פתיחת שיחת WhatsApp"
-              onClick={() => trackLeadEvent("whatsapp_click", { source: "mobile-sticky" })}
+              onClick={() => trackWhatsappClick("mobile-sticky")}
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[4px] border border-(--nc-line) text-[#1DA851]"
             >
               <IconWhatsApp className="h-6 w-6" />
@@ -172,7 +218,7 @@ export function MobileCallBar({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="פתיחת שיחת WhatsApp"
-        onClick={() => trackLeadEvent("whatsapp_click", { source: "desktop-float" })}
+        onClick={() => trackWhatsappClick("desktop-float")}
         className="fixed bottom-6 left-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition-colors hover:bg-[#1DA851] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] lg:flex"
       >
         <IconWhatsApp className="h-7 w-7 text-white" />

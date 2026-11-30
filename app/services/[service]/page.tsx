@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { BrandFrame, LocalClose, LocalHero, LocalStory, RelatedLinks, RuledFacts } from "@/components/brand/BrandLocal";
+import { BrandFrame, IncludedExcluded, LocalClose, LocalHero, LocalStory, RelatedLinks, RuledFacts } from "@/components/brand/BrandLocal";
+import { Reviews } from "@/components/brand/Reviews";
 import { LICENSE, PROMISES } from "@/components/brand/content";
+import { SERVICE_CRO } from "@/lib/data/service-cro";
 import { cities } from "@/lib/data/cities";
 import { getService, serviceSlugs, services } from "@/lib/data/services";
 import { faqSchema, serviceSchema } from "@/lib/schema";
@@ -54,27 +56,39 @@ export default async function ServicePage({ params }: PageProps) {
     "post-surgery": "זקוקים לעזרה בבית לאחר ניתוח או אשפוז?",
     dementia: "מחפשים ליווי מתאים לבן משפחה עם דמנציה?",
     elderly: "מחפשים מטפל או מטפלת לקשיש בבית?",
+    "substitute-caregiver": "המטפל הקבוע לא זמין?",
   };
+  const cro = SERVICE_CRO[service.slug];
   const formTitle = formTitles[service.slug] || `צריכים ${service.name}? אנחנו כאן לעזור`;
+  const visibleTitle = cro?.situationH1 || service.h1;
 
   return (
     <BrandFrame>
       <JsonLd
         data={[
           serviceSchema(service.name, service.description, pageUrl),
-          faqSchema(service.faqs),
+          faqSchema([...service.faqs, ...(cro?.extraFaqs || [])]),
         ]}
       />
       <main>
         <LocalHero
           kicker={PROMISES.coverage}
-          title={service.h1}
+          title={visibleTitle}
           lede={`${service.description}. ${PROMISES.human}. ${PROMISES.urgent}, ${PROMISES.urgentQualifier}.`}
           whatsappMessage={`שלום, אני מחפש/ת ${service.name}`}
           formType={`service-${service.slug}`}
           careType={service.careType}
           formTitle={formTitle}
+          showPrice
         />
+        <Reviews />
+        {cro ? (
+          <section className="bg-white">
+            <div className="mx-auto max-w-[820px] px-5 py-8 lg:max-w-[1100px] lg:px-8">
+              <IncludedExcluded included={cro.included} excluded={cro.excluded} />
+            </div>
+          </section>
+        ) : null}
         <section className="bg-white">
           <div className="mx-auto max-w-[820px] px-5 py-8 lg:max-w-[1100px] lg:px-8">
             <RuledFacts items={service.benefits.map((benefit) => ({ title: benefit.title, line: benefit.description }))} />
@@ -102,7 +116,7 @@ export default async function ServicePage({ params }: PageProps) {
         />
         <LocalClose
           heading={`שאלות על ${service.name}`}
-          faqs={service.faqs.map((item) => ({ q: item.question, a: item.answer }))}
+          faqs={[...service.faqs, ...(cro?.extraFaqs || [])].map((item) => ({ q: item.question, a: item.answer }))}
           defaultCareType={service.careType}
           formType={`service-${service.slug}-final`}
           formTitle={formTitle}

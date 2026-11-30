@@ -2,7 +2,9 @@
 
 import { useEffect, useId } from "react";
 import Link from "next/link";
-import { buildWhatsAppUrl } from "@/lib/constants";
+import { buildWhatsAppUrl, PHONE_DISPLAY, PHONE_HREF } from "@/lib/constants";
+import { CALLBACK_PROMISE, FORM_BUTTON_TEXT, PRICE_FROM_TEXT } from "@/lib/cro/settings";
+import { trackPhoneClick, trackWhatsappClick } from "@/lib/leads/track";
 import {
   CARE_OPTIONS,
   LEAD_MESSAGE_INTRO,
@@ -62,11 +64,15 @@ function SuccessNote({
   tone,
   title,
   whatsappMessage,
+  phoneHref = PHONE_HREF,
+  phoneDisplay = PHONE_DISPLAY,
 }: {
   id?: string;
   tone: Tone;
   title: string;
   whatsappMessage?: string;
+  phoneHref?: string;
+  phoneDisplay?: string;
 }) {
   return (
     <div id={id} role="status" className={`border-r-[3px] border-(--nc-teal) px-4 py-3.5 ${tone === "light" ? "bg-(--nc-teal-tint)" : "bg-white/10"}`}>
@@ -74,15 +80,25 @@ function SuccessNote({
         <IconCheck className="h-5 w-5 text-[#3FB7A6]" stroke={2.2} />
         {title}
       </p>
-      <p className={`mt-1 text-[14px] ${MUTED[tone]}`}>
-        רכז שירות יחזור אליכם לבירור הצרכים. משאירים שם וטלפון — בלי התחייבות.
-      </p>
+      {/* TODO: לאשר נוסח */}
+      <p className={`mt-1 text-[14px] ${MUTED[tone]}`}>תודה. רכז שירות יחזור אליכם. אפשר גם להתקשר עכשיו.</p>
+      <a
+        href={phoneHref}
+        onClick={() => trackPhoneClick("form-success")}
+        className={`mt-3 inline-flex text-[15px] font-semibold underline underline-offset-4 ${tone === "light" ? "text-(--nc-ink)" : "text-white"}`}
+      >
+        התקשרו עכשיו{" "}
+        <span dir="ltr" className="mr-1 tabular-nums">
+          {phoneDisplay}
+        </span>
+      </a>
       {whatsappMessage ? (
         <a
           href={buildWhatsAppUrl(whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`mt-3 inline-flex text-[14px] font-semibold underline underline-offset-4 ${tone === "light" ? "text-(--nc-ink)" : "text-white"}`}
+          onClick={() => trackWhatsappClick("form-success")}
+          className={`mt-2 block text-[14px] font-semibold underline underline-offset-4 ${tone === "light" ? "text-(--nc-ink)" : "text-white"}`}
         >
           אפשר גם להוסיף פרטים ב־WhatsApp
         </a>
@@ -97,10 +113,12 @@ export function QuickLeadForm({
   formType,
   intro = LEAD_MESSAGE_INTRO.landingPage,
   tone = "light",
-  buttonLabel = "חזרו אליי עם פרטים על מטפל/ת",
+  buttonLabel = FORM_BUTTON_TEXT,
   city,
   careType,
   openWhatsApp = false,
+  phoneHref = PHONE_HREF,
+  phoneDisplay = PHONE_DISPLAY,
   onSuccess,
 }: {
   formId: string;
@@ -111,6 +129,8 @@ export function QuickLeadForm({
   city?: string;
   careType?: string;
   openWhatsApp?: boolean;
+  phoneHref?: string;
+  phoneDisplay?: string;
   onSuccess?: () => void;
 }) {
   const { name, setName, phone, setPhone, submitted, status, handleSubmit, whatsappMessage } = useQuickLeadForm({
@@ -128,8 +148,10 @@ export function QuickLeadForm({
       <SuccessNote
         id={formId}
         tone={tone}
-        title="קיבלנו את הפרטים. נחזור אליכם בהקדם."
+        title="קיבלנו את הפרטים. תודה."
         whatsappMessage={whatsappMessage || undefined}
+        phoneHref={phoneHref}
+        phoneDisplay={phoneDisplay}
       />
     );
   }
@@ -169,6 +191,7 @@ export function QuickLeadForm({
         <button type="submit" disabled={status.state === "loading"} className={SUBMIT[tone]}>
           {status.state === "loading" ? "שולח..." : buttonLabel}
         </button>
+        {CALLBACK_PROMISE ? <p className={`text-[12.5px] leading-relaxed ${MUTED[tone]}`}>{CALLBACK_PROMISE}</p> : null}
       </div>
       <ErrorNote status={status} />
       <PrivacyNote tone={tone} />
@@ -182,8 +205,11 @@ export function LeadCaptureCard({
   formType,
   title = "צריכים מטפל או מטפלת? אנחנו כאן לעזור",
   description = "השאירו שם ומספר טלפון, ורכז שירות אנושי יחזור אליכם לבירור הצרכים והתאמת מטפל.",
-  buttonLabel = "חזרו אליי עם פרטים על מטפל/ת",
+  buttonLabel = FORM_BUTTON_TEXT,
   reassurance = "שיחה ראשונית ללא התחייבות",
+  showPrice = false,
+  phoneHref,
+  phoneDisplay,
   intro = LEAD_MESSAGE_INTRO.site,
   tone = "light",
   city,
@@ -196,6 +222,9 @@ export function LeadCaptureCard({
   description?: string;
   buttonLabel?: string;
   reassurance?: string;
+  showPrice?: boolean;
+  phoneHref?: string;
+  phoneDisplay?: string;
   intro?: string;
   tone?: Tone;
   city?: string;
@@ -217,8 +246,11 @@ export function LeadCaptureCard({
           city={city}
           careType={careType}
           openWhatsApp={false}
+          phoneHref={phoneHref}
+          phoneDisplay={phoneDisplay}
         />
       </div>
+      {showPrice && PRICE_FROM_TEXT ? <p className={`mt-3 text-[13px] leading-relaxed ${MUTED[tone]}`}>{PRICE_FROM_TEXT}</p> : null}
       <p className={`mt-3 text-[12.5px] leading-relaxed ${MUTED[tone]}`}>
         משאירים שם וטלפון, רכז שירות חוזר אליכם, מבין את הצרכים ובודק אפשרויות מתאימות.
       </p>
