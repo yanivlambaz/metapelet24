@@ -70,6 +70,53 @@ export function faqSchema(faqs: FAQItem[]) {
   };
 }
 
+export function breadcrumbSchema(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+export function webPageSchema(name: string, description: string, url: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name,
+    description,
+    url,
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+  };
+}
+
+export function cityServiceSchema(name: string, description: string, url: string, city: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url,
+    provider: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      telephone: PHONE_DISPLAY,
+    },
+    areaServed: {
+      "@type": "City",
+      name: city,
+    },
+  };
+}
+
 export function serviceSchema(name: string, description: string, url: string, telephone = PHONE_DISPLAY) {
   return {
     "@context": "https://schema.org",

@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { BrandFrame, IncludedExcluded, LocalClose, LocalHero, LocalStory, PlaceList, RelatedLinks, RuledFacts } from "@/components/brand/BrandLocal";
-import { LICENSE, PROMISES } from "@/components/brand/content";
-import { cityExtraFaqs, cityScope, citySituationH1 } from "@/lib/data/service-cro";
-import { citySlugs, cities, getCity } from "@/lib/data/cities";
-import { services } from "@/lib/data/services";
-import { localBusinessSchema, faqSchema } from "@/lib/schema";
-import { PHONE_DISPLAY, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { BrandFrame, IncludedExcluded, LocalClose, LocalHero, PlaceList, RelatedLinks } from "@/components/brand/BrandLocal";
+import { CityArticle, CityBreadcrumb } from "@/components/brand/CityArticle";
+import { LICENSE } from "@/components/brand/content";
+import { cityScope } from "@/lib/data/service-cro";
+import { getCityGuide } from "@/lib/data/city-guides";
+import { citySlugs, getCity } from "@/lib/data/cities";
+import { breadcrumbSchema, cityServiceSchema, faqSchema, webPageSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/constants";
 
 type PageProps = {
   params: Promise<{ city: string }>;
@@ -20,21 +21,23 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { city: slug } = await params;
   const city = getCity(slug);
-  if (!city) return {};
+  const guide = getCityGuide(slug);
+  if (!city || !guide) return {};
 
-  const title = `מטפלת פרטית ב${city.name}`;
-  const description = `מטפלים ומטפלות ישראלים ב${city.name}, לבית ולבתי החולים. ${LICENSE.statement}. התקשר: ${PHONE_DISPLAY}`;
+  const title = guide.seoTitle;
+  const description = guide.metaDescription;
+  const url = `${SITE_URL}/${slug}`;
 
   return {
-    title,
+    title: { absolute: `${title} – המרכז הארצי` },
     description,
-    alternates: { canonical: `${SITE_URL}/${slug}` },
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
-      title: `${title} | ${SITE_NAME}`,
+      title: `${title} – המרכז הארצי`,
       description,
       locale: "he_IL",
-      url: `${SITE_URL}/${slug}`,
+      url,
     },
   };
 }
@@ -42,29 +45,38 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function CityPage({ params }: PageProps) {
   const { city: slug } = await params;
   const city = getCity(slug);
-  if (!city) notFound();
+  const guide = getCityGuide(slug);
+  if (!city || !guide) notFound();
 
   const scope = cityScope(city.name);
-  const extraFaqs = cityExtraFaqs(city.name);
   const pageUrl = `${SITE_URL}/${slug}`;
-  const others = Object.values(cities)
-    .filter((item) => item.slug !== city.slug)
-    .slice(0, 4)
-    .map((item) => ({ href: `/${item.slug}`, label: `מטפלת פרטית ב${item.name}` }));
+  const whatsappMessage = guide.whatsappMessage;
 
   return (
     <BrandFrame>
-      <JsonLd data={[localBusinessSchema({ city: city.name, url: pageUrl }), faqSchema([...city.faqs, ...extraFaqs])]} />
+      <JsonLd
+        data={[
+          webPageSchema(guide.h1, guide.metaDescription, pageUrl),
+          breadcrumbSchema([
+            { name: "דף הבית", url: SITE_URL },
+            { name: `מטפלת פרטית ב${city.name}`, url: pageUrl },
+          ]),
+          cityServiceSchema(`מטפלת פרטית ב${city.name}`, guide.metaDescription, pageUrl, city.name),
+          faqSchema(guide.faqs),
+        ]}
+      />
       <main>
+        <CityBreadcrumb cityName={city.name} />
         <LocalHero
           kicker={`${LICENSE.statement} · רישיון ${LICENSE.number}`}
-          title={citySituationH1(city.name)}
-          lede={`${PROMISES.human}. ${PROMISES.urgent}, ${PROMISES.urgentQualifier}.`}
+          title={guide.h1}
+          lede={guide.lede}
+          whatsappMessage={whatsappMessage}
           formType={`city-${city.slug}`}
           city={city.name}
           formTitle={`מחפשים מטפל או מטפלת ב${city.name}?`}
           formDescription="השאירו שם ומספר טלפון, ורכז שירות יחזור אליכם לבדיקת זמינות באזור."
-          buttonLabel={`בדקו זמינות ב${city.name}`}
+          buttonLabel="השאירו פרטים ונחזור אליכם"
           showPrice
         />
         <section className="bg-white">
@@ -72,40 +84,26 @@ export default async function CityPage({ params }: PageProps) {
             <IncludedExcluded included={scope.included} excluded={scope.excluded} />
           </div>
         </section>
-        <section className="bg-white">
-          <div className="mx-auto max-w-[820px] px-5 py-8 lg:max-w-[1100px] lg:px-8">
-            <RuledFacts
-              items={[
-                { title: "איפה", line: `בבית, בבתי החולים ב${city.name}, ובשכונות שמסביב.` },
-                { title: "מי מגיע", line: "מטפלים ומטפלות ישראלים, דוברי עברית." },
-                { title: "מתי", line: `${PROMISES.urgent}. ${PROMISES.urgentQualifier}.` },
-                { title: "למה אפשר לסמוך", line: `${LICENSE.full} ${LICENSE.privateNote}` },
-              ]}
-            />
-          </div>
-        </section>
-        <LocalStory
-          heading={`טיפול ב${city.name}, לפי מה שקורה במשפחה`}
-          body={city.intro}
-          asideTitle={`בתי חולים ב${city.name}`}
-          aside={city.hospitals}
-          formType={`city-${city.slug}-story`}
-          city={city.name}
-          callbackHeading={`רוצים לבדוק זמינות ב${city.name}?`}
-          callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור — שיחה אנושית, לא בדיקה אוטומטית."
-          callbackCta={`בדקו זמינות ב${city.name}`}
-        />
+        <CityArticle guide={guide} cityName={city.name} />
         <PlaceList
-          title={`שכונות ואזורים ב${city.name}`}
+          title={`באילו שכונות ואזורים ב${city.name} ניתן להזמין מטפל?`}
           places={city.neighborhoods}
-          note="לא מצאתם את השכונה? בשיחה נבדוק מי זמין באזור."
+          note={guide.areasNote}
         />
-        <RelatedLinks title="שירותים" links={Object.values(services).map((service) => ({ href: `/services/${service.slug}`, label: service.name }))} />
-        <RelatedLinks title="ערים נוספות" links={others} />
+        <RelatedLinks
+          title="עוד על השירות"
+          links={[
+            { href: "/", label: "למידע נוסף על השירותים שלנו" },
+            { href: "/services/hospital-caregiver", label: "מטפל לבית חולים" },
+            { href: "/services/night-caregiver", label: "השגחה בלילה" },
+            { href: "/services/elderly", label: "טיפול בקשישים" },
+          ]}
+        />
         <LocalClose
-          heading={`שאלות על טיפול ב${city.name}`}
-          faqs={[...city.faqs, ...extraFaqs].map((item) => ({ q: item.question, a: item.answer }))}
+          heading={`שאלות על מטפלת פרטית ב${city.name}`}
+          faqs={guide.faqs.map((item) => ({ q: item.question, a: item.answer }))}
           defaultCity={city.name}
+          whatsappMessage={whatsappMessage}
           formType={`city-${city.slug}-final`}
           formTitle={`מחפשים מטפל או מטפלת ב${city.name}?`}
         />

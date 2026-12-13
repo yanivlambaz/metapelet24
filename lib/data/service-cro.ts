@@ -10,7 +10,7 @@ export type ServiceCro = {
 
 // TODO: לאשר נוסח — כותרות מצב, מה כלול / מה לא כלול, ושאלות נוספות.
 const MEDICATION_REMINDER = "תזכורת לתרופות בלבד, בלי מתן התרופה";
-const MEDICATION_ANSWER = "לא. המטפלים מזכירים בלבד, ואינם נותנים את התרופה. אין טיפול רפואי ואין החלטה רפואית.";
+export const MEDICATION_ANSWER = "לא. המטפלים מזכירים בלבד, ואינם נותנים את התרופה. אין טיפול רפואי ואין החלטה רפואית.";
 
 export const SERVICE_CRO: Record<string, ServiceCro> = {
   "hospital-caregiver": {
