@@ -7,6 +7,7 @@
 
 export const CONSENT_STORAGE_KEY = "metapelet24-cookie-consent";
 export const CONSENT_VERSION = 1;
+export const CONSENT_UPDATED_EVENT = "siudi:consent-updated";
 export const OPEN_COOKIE_SETTINGS_EVENT = "metapelet24:open-cookie-settings";
 
 export type ConsentPreferences = {
@@ -78,6 +79,8 @@ export function applyConsent(preferences: ConsentPreferences): void {
     ad_user_data: marketing,
     ad_personalization: marketing,
   });
+
+  window.dispatchEvent(new Event(CONSENT_UPDATED_EVENT));
 
   window.dataLayer.push({
     event: "cookie_consent_update",

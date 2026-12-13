@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { flattenAttribution, validateAttribution } from "@/lib/leads/attribution";
 
-const SOURCE = "metapelet24";
+const SOURCE = "siudi.org.il";
 const SOURCE_DISPLAY_NAME = "אתר מטפלת";
-const WEBSITE = "metapelet24";
+const WEBSITE = "siudi.org.il";
 const WEBHOOK_CONFIG_ERROR_MESSAGE = "המערכת אינה זמינה כרגע. נסו שוב בעוד רגע.";
 const WEBHOOK_SUBMISSION_ERROR_MESSAGE = "שליחת הפרטים נכשלה. נסו שוב בעוד רגע.";
 
@@ -116,7 +117,9 @@ export async function POST(request: Request) {
     );
   }
 
+  const attribution = validateAttribution(data.attribution);
   const crmPayload = {
+    ...(attribution ? { attribution, ...flattenAttribution(attribution) } : {}),
     name,
     phone,
     city,

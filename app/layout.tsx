@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Heebo } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import CookieConsent from "@/components/CookieConsent";
+import AttributionCapture from "@/components/AttributionCapture";
 import { PHONE_DISPLAY, SITE_URL } from "@/lib/constants";
 import { layoutFaqs } from "@/lib/data/seo-faq";
 import { faqSchema } from "@/lib/schema";
@@ -104,6 +105,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+        <AttributionCapture />
         {children}
         <CookieConsent />
       </body>

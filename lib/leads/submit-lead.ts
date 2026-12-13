@@ -1,5 +1,7 @@
 "use client";
 
+import { captureAttributionFromSearch, getStoredAttribution, type LeadAttribution } from "./attribution";
+
 export type LeadSubmission = {
   name: string;
   phone: string;
@@ -8,6 +10,7 @@ export type LeadSubmission = {
   message?: string;
   formType: string;
   page?: string;
+  attribution?: LeadAttribution;
 };
 
 export type SubmitLeadResult = {
@@ -15,8 +18,11 @@ export type SubmitLeadResult = {
 };
 
 export async function submitLead(lead: LeadSubmission): Promise<SubmitLeadResult> {
+  if (typeof window !== "undefined") captureAttributionFromSearch(window.location.search);
+  const attribution = getStoredAttribution();
   const payload: LeadSubmission = {
     ...lead,
+    attribution,
     page:
       lead.page ||
       (typeof window !== "undefined" ? window.location.href : ""),
