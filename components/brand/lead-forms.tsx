@@ -84,7 +84,7 @@ function SuccessNote({
       <p className={`mt-1 text-[14px] ${MUTED[tone]}`}>תודה. רכז שירות יחזור אליכם. אפשר גם להתקשר עכשיו.</p>
       <a
         href={phoneHref}
-        onClick={() => trackPhoneClick("form-success")}
+        onClick={() => trackPhoneClick("form-success", phoneDisplay)}
         className={`mt-3 inline-flex text-[15px] font-semibold underline underline-offset-4 ${tone === "light" ? "text-(--nc-ink)" : "text-white"}`}
       >
         התקשרו עכשיו{" "}

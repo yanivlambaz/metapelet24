@@ -43,10 +43,17 @@ export function trackGenerateLead(formLocation: FormLocation) {
   });
 }
 
-export function trackPhoneClick(clickLocation: string) {
+/** Digits or display form from tel: href when phoneNumber is omitted. */
+export function phoneNumberFromTelHref(href: string): string {
+  if (!href.toLowerCase().startsWith("tel:")) return href;
+  return href.slice(4);
+}
+
+export function trackPhoneClick(clickLocation: string, phoneNumber?: string) {
   push({
     event: "phone_click",
     click_location: clickLocation,
+    phone_number: phoneNumber ?? "",
     page_path: pagePath(),
   });
 }

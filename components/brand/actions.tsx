@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, PHONE_HREF } from "@/lib/constants";
-import { trackPhoneClick, trackWhatsappClick } from "@/lib/leads/track";
+import { phoneNumberFromTelHref, trackPhoneClick, trackWhatsappClick } from "@/lib/leads/track";
 import { useOptionalCallbackModal } from "./CallbackProvider";
 import { CONTACT } from "./content";
 import { IconPhone, IconWhatsApp } from "./icons";
@@ -32,7 +32,7 @@ export function CallButton({
       id={id}
       href={phoneHref}
       aria-label={`${label}: ${phoneDisplay}`}
-      onClick={() => trackPhoneClick(location || id || "call-button")}
+      onClick={() => trackPhoneClick(location || id || "call-button", phoneDisplay)}
       className={`flex w-full items-center justify-between gap-4 rounded-[4px] bg-(--nc-teal) ${h} font-semibold text-white transition-colors hover:bg-(--nc-teal-dark) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--nc-teal) ${className}`}
     >
       <span className="flex min-w-0 items-center gap-2.5">
@@ -49,6 +49,7 @@ export function CallButton({
 export function TrackedPhoneLink({
   href,
   clickLocation,
+  phoneNumber,
   className = "",
   children,
   dir,
@@ -56,13 +57,21 @@ export function TrackedPhoneLink({
 }: {
   href: string;
   clickLocation: string;
+  phoneNumber?: string;
   className?: string;
   children: ReactNode;
   dir?: "ltr" | "rtl";
   ariaLabel?: string;
 }) {
+  const number = phoneNumber ?? phoneNumberFromTelHref(href);
   return (
-    <a href={href} dir={dir} aria-label={ariaLabel} className={className} onClick={() => trackPhoneClick(clickLocation)}>
+    <a
+      href={href}
+      dir={dir}
+      aria-label={ariaLabel}
+      className={className}
+      onClick={() => trackPhoneClick(clickLocation, number)}
+    >
       {children}
     </a>
   );
@@ -193,7 +202,7 @@ export function MobileCallBar({
             <a
               href={phoneHref}
               aria-label={`התקשרו עכשיו: ${phoneDisplay}`}
-              onClick={() => trackPhoneClick("mobile-sticky")}
+              onClick={() => trackPhoneClick("mobile-sticky", phoneDisplay)}
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[4px] bg-(--nc-teal) text-white"
             >
               <IconPhone className="h-5 w-5" stroke={1.9} />

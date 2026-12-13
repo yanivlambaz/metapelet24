@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HOSPITAL_COMPANION_RULE, HOSPITAL_GUIDE_STEPS, type CityGuide, type HospitalRelation } from "@/lib/data/city-guides";
 import { getHospital } from "@/lib/data/hospitals";
-import { CallButton, WhatsAppLink } from "./actions";
+import { CallButton, TrackedPhoneLink, WhatsAppLink } from "./actions";
 import { ContextualCallback } from "./ContextualCallback";
 
 const SECTION = "mx-auto max-w-[820px] px-5 lg:max-w-[1100px] lg:px-8";
@@ -42,9 +42,14 @@ function HospitalFacts({ hospitalId }: { hospitalId: string }) {
         {hospital.phoneDisplay ? (
           <li>
             מרכזיית בית החולים:{" "}
-            <a href={`tel:${hospital.phone}`} className="font-semibold text-(--nc-ink) underline decoration-(--nc-line) underline-offset-2">
+            <TrackedPhoneLink
+              href={`tel:${hospital.phone}`}
+              clickLocation="city-hospital-phone"
+              phoneNumber={hospital.phoneDisplay}
+              className="font-semibold text-(--nc-ink) underline decoration-(--nc-line) underline-offset-2"
+            >
               {hospital.phoneDisplay}
-            </a>
+            </TrackedPhoneLink>
           </li>
         ) : null}
         <li>

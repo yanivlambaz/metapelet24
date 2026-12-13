@@ -85,7 +85,7 @@ export default function SecondFamilyForm({ formId = "sf-lead-form" }: { formId?:
         <p className="mt-1 text-[14px] text-(--nc-muted)">תודה. נחזור אליכם. אפשר גם להתקשר עכשיו.</p>
         <a
           href={SECOND_FAMILY_PHONE_HREF}
-          onClick={() => trackPhoneClick("form-success")}
+          onClick={() => trackPhoneClick("form-success", SECOND_FAMILY_PHONE_DISPLAY)}
           className="mt-3 inline-flex text-[15px] font-semibold text-(--nc-ink) underline underline-offset-4"
         >
           התקשרו עכשיו <span dir="ltr" className="mr-1 tabular-nums">{SECOND_FAMILY_PHONE_DISPLAY}</span>
