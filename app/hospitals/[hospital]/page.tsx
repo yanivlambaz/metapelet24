@@ -4,7 +4,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { BrandFrame, IncludedExcluded, LocalClose, LocalHero, LocalStory, RelatedLinks, RuledFacts } from "@/components/brand/BrandLocal";
 import { LICENSE, PROMISES } from "@/components/brand/content";
-import { HOSPITAL_COMPANION_RULE, HOSPITAL_GUIDE_STEPS } from "@/lib/data/city-guides";
+import { HOSPITAL_COMPANION_RULE, HOSPITAL_GUIDE_STEPS, getCityGuide } from "@/lib/data/city-guides";
 import { getHospitalPage, hospitalPageSlugs, hospitalRecordFor } from "@/lib/data/hospital-pages";
 import { cities } from "@/lib/data/cities";
 import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/lib/schema";
@@ -61,6 +61,9 @@ export default async function HospitalPage({ params }: PageProps) {
   const record = hospitalRecordFor(page);
   const city = cities[page.citySlug];
   const pageUrl = `${SITE_URL}/hospitals/${id}`;
+  // Unique, verified paragraphs about this hospital from the city guide (if present).
+  const guideBlock = getCityGuide(page.citySlug)?.hospitalBlocks.find((block) => block.hospitalId === id);
+  const guideParagraphs = guideBlock?.paragraphs ?? [];
 
   const otherHospitals = hospitalPageSlugs
     .filter((slug) => slug !== id)
@@ -139,7 +142,7 @@ export default async function HospitalPage({ params }: PageProps) {
         </section>
         <LocalStory
           heading={`ליווי פרטי ב${record.shortName} — איך זה עובד`}
-          body={page.body.join(" ")}
+          body={[...guideParagraphs, ...page.body].join(" ")}
           asideTitle="לפני שמזמינים מטפל לבית חולים"
           aside={HOSPITAL_GUIDE_STEPS.slice(0, 4).map((step, index) => ({
             name: `${index + 1}. ${step.split(":")[0]}`,
@@ -165,7 +168,7 @@ export default async function HospitalPage({ params }: PageProps) {
             ...(city
               ? [
                   { href: `/${page.citySlug}`, label: `מטפלת פרטית ב${city.name}` },
-                  { href: `/${page.citySlug}/hospital-caregiver`, label: `מטפל לבית חולים ב${city.name}` },
+                  { href: `/${page.citySlug}#hospital-care`, label: `מטפל לבית חולים ב${city.name}` },
                 ]
               : []),
             { href: "/services/night-caregiver", label: "השגחה בלילה בבית חולים" },

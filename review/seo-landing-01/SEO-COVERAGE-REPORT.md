@@ -1,5 +1,11 @@
 # WP-SEO-LANDING-01 — SEO Coverage Report
 
+> **⚠️ Superseded by WP-SEO-LANDING-02 (Final QA):** during final review, the 16 city×service
+> combo pages were found to be near-duplicates (60–68% similarity) and were **consolidated into
+> the city pages**; hospital pages were enriched; pricing accuracy was fixed. The final architecture
+> is 14 new pages + enhanced city/service pages, sitemap = 33 URLs.
+> See `review/seo-landing-02/FINAL-QA-REPORT.md` for the authoritative final state.
+
 **Branch:** `feature/high-intent-seo-landings` (baseline `47cb6c2`)
 **Date:** 2026-12-28
 **Status:** Implementation complete — awaiting Founder review. Not merged, not deployed, not pushed.

@@ -7,7 +7,7 @@ import { LICENSE, PROMISES } from "@/components/brand/content";
 import { SERVICE_CRO } from "@/lib/data/service-cro";
 import { cities } from "@/lib/data/cities";
 import { getService, serviceSlugs, services } from "@/lib/data/services";
-import { faqSchema, serviceSchema } from "@/lib/schema";
+import { faqSchema, serviceSchema, breadcrumbSchema } from "@/lib/schema";
 import { PHONE_DISPLAY, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 type PageProps = {
@@ -57,16 +57,28 @@ export default async function ServicePage({ params }: PageProps) {
     dementia: "מחפשים ליווי מתאים לבן משפחה עם דמנציה?",
     elderly: "מחפשים מטפל או מטפלת לקשיש בבית?",
     "substitute-caregiver": "המטפל הקבוע לא זמין?",
+    "nursing-caregiver": "צריכים מטפלת סיעודית לבית?",
+    "hourly-caregiver": "חסרות כמה שעות ביום?",
+    "live-in-caregiver": "צריכים נוכחות רציפה בבית?",
+    "weekend-caregiver": "צריכים מטפלת לשבת או לחג?",
   };
   const cro = SERVICE_CRO[service.slug];
   const formTitle = formTitles[service.slug] || `צריכים ${service.name}? אנחנו כאן לעזור`;
   const visibleTitle = cro?.situationH1 || service.h1;
+  // Hourly "from" pricing is only shown for services priced by the hour.
+  // Live-in (24/7) and Shabbat/holiday arrangements are quoted per case in a call.
+  const hourlyPriced = !["live-in-caregiver", "weekend-caregiver"].includes(service.slug);
 
   return (
     <BrandFrame>
       <JsonLd
         data={[
           serviceSchema(service.name, service.description, pageUrl),
+          breadcrumbSchema([
+            { name: "דף הבית", url: SITE_URL },
+            { name: "שירותים", url: `${SITE_URL}/#services` },
+            { name: service.name, url: pageUrl },
+          ]),
           faqSchema([...service.faqs, ...(cro?.extraFaqs || [])]),
         ]}
       />
@@ -79,7 +91,7 @@ export default async function ServicePage({ params }: PageProps) {
           formType={`service-${service.slug}`}
           careType={service.careType}
           formTitle={formTitle}
-          showPrice
+          showPrice={hourlyPriced}
         />
         <Reviews />
         {cro ? (

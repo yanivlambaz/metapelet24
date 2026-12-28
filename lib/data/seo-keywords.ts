@@ -10,7 +10,7 @@
  * Keep this file in sync with the coverage report under review/seo-landing-01/.
  */
 
-export type KeywordAction = "existing" | "enhanced" | "new";
+export type KeywordAction = "existing" | "enhanced" | "new" | "consolidated";
 
 export type KeywordCluster =
   | "national-service"
@@ -56,25 +56,25 @@ export const KEYWORD_MAP: KeywordEntry[] = [
   { id: 21, term: "מטפלת פרטית בנתניה", cluster: "city", target: "/netanya", action: "enhanced", note: "Existing city page + new combo links." },
   { id: 22, term: "מטפלת פרטית באשדוד", cluster: "city", target: "/ashdod", action: "enhanced", note: "Existing city page + new combo links." },
 
-  // ── Cluster 3: night caregiver × city (8) ──────────────────────────────
-  { id: 23, term: "מטפלת ללילה בתל אביב", cluster: "city-night", target: "/tel-aviv/night-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 24, term: "מטפלת ללילה בירושלים", cluster: "city-night", target: "/jerusalem/night-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 25, term: "מטפלת ללילה בחיפה", cluster: "city-night", target: "/haifa/night-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 26, term: "מטפלת ללילה בפתח תקווה", cluster: "city-night", target: "/petah-tikva/night-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 27, term: "מטפלת ללילה בראשון לציון", cluster: "city-night", target: "/rishon-lezion/night-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 28, term: "מטפלת ללילה בבאר שבע", cluster: "city-night", target: "/beer-sheva/night-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 29, term: "מטפלת ללילה בנתניה", cluster: "city-night", target: "/netanya/night-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 30, term: "מטפלת ללילה באשדוד", cluster: "city-night", target: "/ashdod/night-caregiver", action: "new", note: "High-intent combo page." },
+  // ── Cluster 3: night caregiver × city (8) — consolidated into city pages ──
+  { id: 23, term: "מטפלת ללילה בתל אביב", cluster: "city-night", target: "/tel-aviv#night-care", action: "consolidated", note: "Dedicated page was 60-66% similar to siblings (doorway risk); targeting moved to a night-care section on the strong city page." },
+  { id: 24, term: "מטפלת ללילה בירושלים", cluster: "city-night", target: "/jerusalem#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
+  { id: 25, term: "מטפלת ללילה בחיפה", cluster: "city-night", target: "/haifa#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
+  { id: 26, term: "מטפלת ללילה בפתח תקווה", cluster: "city-night", target: "/petah-tikva#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
+  { id: 27, term: "מטפלת ללילה בראשון לציון", cluster: "city-night", target: "/rishon-lezion#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
+  { id: 28, term: "מטפלת ללילה בבאר שבע", cluster: "city-night", target: "/beer-sheva#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
+  { id: 29, term: "מטפלת ללילה בנתניה", cluster: "city-night", target: "/netanya#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
+  { id: 30, term: "מטפלת ללילה באשדוד", cluster: "city-night", target: "/ashdod#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
 
-  // ── Cluster 4: hospital caregiver × city (8) ───────────────────────────
-  { id: 31, term: "מטפל לבית חולים בתל אביב", cluster: "city-hospital", target: "/tel-aviv/hospital-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 32, term: "מטפל לבית חולים בירושלים", cluster: "city-hospital", target: "/jerusalem/hospital-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 33, term: "מטפל לבית חולים בחיפה", cluster: "city-hospital", target: "/haifa/hospital-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 34, term: "מטפל לבית חולים בפתח תקווה", cluster: "city-hospital", target: "/petah-tikva/hospital-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 35, term: "מטפל לבית חולים בראשון לציון", cluster: "city-hospital", target: "/rishon-lezion/hospital-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 36, term: "מטפל לבית חולים בבאר שבע", cluster: "city-hospital", target: "/beer-sheva/hospital-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 37, term: "מטפל לבית חולים בנתניה", cluster: "city-hospital", target: "/netanya/hospital-caregiver", action: "new", note: "High-intent combo page." },
-  { id: 38, term: "מטפל לבית חולים באשדוד", cluster: "city-hospital", target: "/ashdod/hospital-caregiver", action: "new", note: "High-intent combo page." },
+  // ── Cluster 4: hospital caregiver × city (8) — consolidated into city pages ──
+  { id: 31, term: "מטפל לבית חולים בתל אביב", cluster: "city-hospital", target: "/tel-aviv#hospital-care", action: "consolidated", note: "Dedicated page was 63-68% similar to siblings (doorway risk); targeting moved to a hospital-care section on the strong city page." },
+  { id: 32, term: "מטפל לבית חולים בירושלים", cluster: "city-hospital", target: "/jerusalem#hospital-care", action: "consolidated", note: "Consolidated into city page hospital-care section (QA WP-02)." },
+  { id: 33, term: "מטפל לבית חולים בחיפה", cluster: "city-hospital", target: "/haifa#hospital-care", action: "consolidated", note: "Consolidated into city page hospital-care section (QA WP-02)." },
+  { id: 34, term: "מטפל לבית חולים בפתח תקווה", cluster: "city-hospital", target: "/petah-tikva#hospital-care", action: "consolidated", note: "Consolidated into city page hospital-care section (QA WP-02)." },
+  { id: 35, term: "מטפל לבית חולים בראשון לציון", cluster: "city-hospital", target: "/rishon-lezion#hospital-care", action: "consolidated", note: "Consolidated into city page hospital-care section (QA WP-02)." },
+  { id: 36, term: "מטפל לבית חולים בבאר שבע", cluster: "city-hospital", target: "/beer-sheva#hospital-care", action: "consolidated", note: "Consolidated into city page hospital-care section (QA WP-02)." },
+  { id: 37, term: "מטפל לבית חולים בנתניה", cluster: "city-hospital", target: "/netanya#hospital-care", action: "consolidated", note: "Consolidated into city page hospital-care section (QA WP-02)." },
+  { id: 38, term: "מטפל לבית חולים באשדוד", cluster: "city-hospital", target: "/ashdod#hospital-care", action: "consolidated", note: "Consolidated into city page hospital-care section (QA WP-02)." },
 
   // ── Cluster 5: hospital-specific terms (10) ────────────────────────────
   { id: 39, term: "מטפל לאיכילוב", cluster: "hospital", target: "/hospitals/ichilov", action: "new", note: "Hospital page built on verified hospital data." },
@@ -102,7 +102,7 @@ export const KEYWORD_MAP: KeywordEntry[] = [
 export const KEYWORD_COUNT = KEYWORD_MAP.length;
 
 export function keywordStats() {
-  const byAction = { existing: 0, enhanced: 0, new: 0 } as Record<KeywordAction, number>;
+  const byAction = { existing: 0, enhanced: 0, new: 0, consolidated: 0 } as Record<KeywordAction, number>;
   for (const entry of KEYWORD_MAP) byAction[entry.action] += 1;
   return { total: KEYWORD_MAP.length, ...byAction };
 }
