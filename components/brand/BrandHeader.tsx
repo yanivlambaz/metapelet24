@@ -6,7 +6,7 @@ import { PHONE_HREF } from "@/lib/constants";
 import { trackPhoneClick } from "@/lib/leads/track";
 import { BRAND, CONTACT, PROMISES } from "./content";
 import { IconClose, IconMenu, IconPhone } from "./icons";
-import { Wordmark } from "./ui";
+import { BrandLogo } from "./BrandLogo";
 
 const HOME_NAV = [
   { href: "#services", label: "שירותים" },
@@ -33,7 +33,7 @@ export default function BrandHeader({
     <header className="relative z-40 border-b border-(--nc-line) bg-white lg:sticky lg:top-0">
       <div className="mx-auto flex h-[60px] max-w-[1240px] items-center justify-between gap-3 px-4 lg:h-[84px] lg:px-8">
         <Link href="/" aria-label={`${BRAND.name}, לעמוד הבית`} className="shrink-0">
-          <Wordmark />
+          <BrandLogo />
         </Link>
 
         {isHome && (

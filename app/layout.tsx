@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | המרכז הארצי",
   },
   icons: {
-    icon: [{ url: "/icon-mark.png", type: "image/png", sizes: "32x32" }],
+    icon: [{ url: "/icon-mark.png", type: "image/png", sizes: "64x64" }],
     shortcut: [{ url: "/icon-mark.png", type: "image/png" }],
     apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },

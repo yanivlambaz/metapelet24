@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, PHONE_DISPLAY, PHONE_HREF } from "@/lib/constants";
 import { localBusinessSchema } from "@/lib/schema";
 import { TrackedPhoneLink, TrackedWhatsAppLink } from "./actions";
+import { BrandLogo } from "./BrandLogo";
 import { cities } from "@/lib/data/cities";
 import { services } from "@/lib/data/services";
 import { CallbackProvider } from "./CallbackProvider";
@@ -270,7 +271,7 @@ export function BrandFooter({
         <div className="grid gap-9 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Link href="/" aria-label={`${BRAND.name}, לעמוד הבית`}>
-              <Wordmark tone="light" size="footer" />
+              <BrandLogo variant="footer" />
             </Link>
             <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-white/75">{LICENSE.full}</p>
             <p className="mt-1 text-[13.5px] text-white/75">{LICENSE.privateNote}</p>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "@/components/Logo";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import {
   buildWhatsAppUrl,
   DEFAULT_WHATSAPP_MESSAGE,
@@ -14,7 +14,7 @@ export default function LpFooter() {
     <footer className="border-t border-white/10 bg-[#0F2D6B] pb-24 pt-10 text-white md:pb-10">
       <div className="container-main px-4 sm:px-6">
         <div className="flex flex-col items-center gap-6 text-center">
-          <Logo variant="white" />
+          <BrandLogo variant="footer" />
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href={PHONE_HREF}
