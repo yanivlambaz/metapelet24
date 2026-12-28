@@ -2,10 +2,19 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import { BrandFrame, IncludedExcluded, LocalClose, LocalHero, PlaceList, RelatedLinks } from "@/components/brand/BrandLocal";
+import { BrandFrame, IncludedExcluded, PlaceList, RelatedLinks } from "@/components/brand/BrandLocal";
 import { ContextualCallback } from "@/components/brand/ContextualCallback";
 import { CityArticle, CityBreadcrumb } from "@/components/brand/CityArticle";
+import { Reviews } from "@/components/brand/Reviews";
 import { LICENSE, PROMISES } from "@/components/brand/content";
+import {
+  LandingFinal,
+  LandingFaq,
+  LandingHero,
+  LandingLicenseTrust,
+  LandingProcess,
+} from "@/components/brand/LandingPage";
+import { cityLanding } from "@/lib/data/landing-content";
 import { cityScope } from "@/lib/data/service-cro";
 import { cityHospitalPages } from "@/lib/data/hospital-pages";
 import { getHospital } from "@/lib/data/hospitals";
@@ -46,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-const SECTION = "mx-auto max-w-[820px] px-5 lg:max-w-[1100px] lg:px-8";
+const SECTION = "mx-auto max-w-[1240px] px-5 lg:px-8";
 
 export default async function CityPage({ params }: PageProps) {
   const { city: slug } = await params;
@@ -58,6 +67,7 @@ export default async function CityPage({ params }: PageProps) {
   const pageUrl = `${SITE_URL}/${slug}`;
   const whatsappMessage = guide.whatsappMessage;
   const hospitalNames = city.hospitals.map((h) => h.name).join(", ");
+  const landing = cityLanding({ name: city.name, hospitals: city.hospitals, neighborhoods: city.neighborhoods });
   const cityHospitalLinks = (cityHospitalPages[slug] ?? []).map((id) => {
     const hospital = getHospital(id);
     return { href: `/hospitals/${id}`, label: `מטפל ל${hospital.shortName}` };
@@ -78,23 +88,43 @@ export default async function CityPage({ params }: PageProps) {
       />
       <main>
         <CityBreadcrumb cityName={city.name} />
-        <LocalHero
-          kicker={`${LICENSE.statement} · רישיון ${LICENSE.number}`}
+
+        <LandingHero
+          eyebrow={landing.eyebrow}
           title={guide.h1}
-          lede={guide.lede}
-          whatsappMessage={whatsappMessage}
+          lede={landing.lede}
+          support={landing.support}
+          bullets={landing.bullets}
           formType={`city-${city.slug}`}
           city={city.name}
           formTitle={`מחפשים מטפל או מטפלת ב${city.name}?`}
           formDescription="השאירו שם ומספר טלפון, ורכז שירות יחזור אליכם לבדיקת זמינות באזור."
+          mobileFormCopy="השאירו שם ומספר — רכז שירות יבדוק זמינות באזור."
           buttonLabel="השאירו פרטים ונחזור אליכם"
           showPrice
+          whatsappMessage={whatsappMessage}
         />
+
+        <Reviews />
+
         <section className="bg-white">
-          <div className="mx-auto max-w-[820px] px-5 py-8 lg:max-w-[1100px] lg:px-8">
-            <IncludedExcluded included={scope.included} excluded={scope.excluded} />
+          <div className="mx-auto max-w-[1240px] px-5 py-8 lg:grid lg:grid-cols-12 lg:gap-12 lg:px-8">
+            <div className="lg:col-span-4">
+              <p className="flex items-center gap-3 text-[13px] font-semibold text-(--nc-teal)">
+                <span className="h-px w-8 bg-current opacity-50" />
+                מה כולל השירות
+              </p>
+              <h2 className="mt-3 text-[25px] font-bold leading-tight lg:text-[38px]">מה כן — ומה לא</h2>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-(--nc-muted) lg:text-[17px]">
+                שקיפות מלאה לפני שמתחייבים — מה נעשה ב{city.name}, ומה נשאר בידי אנשי מקצוע רפואיים.
+              </p>
+            </div>
+            <div className="mt-6 lg:col-span-8 lg:mt-0">
+              <IncludedExcluded included={scope.included} excluded={scope.excluded} />
+            </div>
           </div>
         </section>
+
         <CityArticle guide={guide} cityName={city.name} />
         <PlaceList
           title={`באילו שכונות ואזורים ב${city.name} ניתן להזמין מטפל?`}
@@ -166,6 +196,15 @@ export default async function CityPage({ params }: PageProps) {
           </div>
         </section>
 
+        <LandingProcess
+          callout={landing.processCallout}
+          callbackHeading={`מתלבטים איזה מטפל מתאים ב${city.name}?`}
+          callbackCopy="ספרו לנו בקצרה מה אתם צריכים, ונחזור אליכם עם האפשרויות המתאימות."
+          callbackCta="השאירו פרטים לשיחה חוזרת"
+          formType={`city-${city.slug}-process`}
+          city={city.name}
+        />
+
         <RelatedLinks
           title="עוד על השירות"
           links={[
@@ -178,13 +217,21 @@ export default async function CityPage({ params }: PageProps) {
         {cityHospitalLinks.length > 0 ? (
           <RelatedLinks title={`בתי חולים באזור ${city.name}`} links={cityHospitalLinks} />
         ) : null}
-        <LocalClose
-          heading={`שאלות על מטפלת פרטית ב${city.name}`}
-          faqs={guide.faqs.map((item) => ({ q: item.question, a: item.answer }))}
-          defaultCity={city.name}
-          whatsappMessage={whatsappMessage}
+
+        <LandingLicenseTrust
+          callbackHeading={`רוצים לבדוק זמינות ב${city.name}?`}
+          callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור — זו שיחה אנושית, לא בדיקה אוטומטית."
+          callbackCta="בדקו זמינות עם רכז שירות"
+          formType={`city-${city.slug}-license`}
+        />
+
+        <LandingFaq index="—" label="שאלות" heading={`שאלות על מטפלת פרטית ב${city.name}`} items={guide.faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+
+        <LandingFinal
           formType={`city-${city.slug}-final`}
           formTitle={`מחפשים מטפל או מטפלת ב${city.name}?`}
+          city={city.name}
+          whatsappMessage={whatsappMessage}
         />
       </main>
     </BrandFrame>

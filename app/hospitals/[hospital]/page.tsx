@@ -2,9 +2,23 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import { BrandFrame, IncludedExcluded, LocalClose, LocalHero, LocalStory, RelatedLinks, RuledFacts } from "@/components/brand/BrandLocal";
-import { LICENSE, PROMISES } from "@/components/brand/content";
-import { HOSPITAL_COMPANION_RULE, HOSPITAL_GUIDE_STEPS, getCityGuide } from "@/lib/data/city-guides";
+import { BrandFrame, RuledFacts } from "@/components/brand/BrandLocal";
+import { Reviews } from "@/components/brand/Reviews";
+import { LICENSE } from "@/components/brand/content";
+import {
+  LandingBenefits,
+  LandingFaq,
+  LandingFinal,
+  LandingGuide,
+  LandingHero,
+  LandingHuman,
+  LandingLicenseTrust,
+  LandingProcess,
+  LandingRelated,
+  LandingScope,
+} from "@/components/brand/LandingPage";
+import { HOSPITAL_COMPANION_RULE, getCityGuide } from "@/lib/data/city-guides";
+import { hospitalLanding, hospitalUnique } from "@/lib/data/landing-content";
 import { getHospitalPage, hospitalPageSlugs, hospitalRecordFor } from "@/lib/data/hospital-pages";
 import { cities } from "@/lib/data/cities";
 import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/lib/schema";
@@ -61,6 +75,19 @@ export default async function HospitalPage({ params }: PageProps) {
   const record = hospitalRecordFor(page);
   const city = cities[page.citySlug];
   const pageUrl = `${SITE_URL}/hospitals/${id}`;
+  const unique = hospitalUnique[id];
+  if (!unique) notFound();
+
+  const landing = hospitalLanding({
+    hospitalName: record.name,
+    shortName: record.shortName,
+    city: record.city,
+    citySlug: page.citySlug,
+    region: city?.name ?? record.city,
+    uniqueIntro: unique.intro,
+    uniqueGuide: unique.guide,
+  });
+
   // Unique, verified paragraphs about this hospital from the city guide (if present).
   const guideBlock = getCityGuide(page.citySlug)?.hospitalBlocks.find((block) => block.hospitalId === id);
   const guideParagraphs = guideBlock?.paragraphs ?? [];
@@ -77,7 +104,7 @@ export default async function HospitalPage({ params }: PageProps) {
     <BrandFrame>
       <JsonLd
         data={[
-          webPageSchema(page.h1, page.metaDescription, pageUrl),
+          webPageSchema(landing.h1, page.metaDescription, pageUrl),
           breadcrumbSchema([
             { name: "דף הבית", url: SITE_URL },
             ...(city ? [{ name: `מטפלת פרטית ב${city.name}`, url: `${SITE_URL}/${page.citySlug}` }] : []),
@@ -89,7 +116,7 @@ export default async function HospitalPage({ params }: PageProps) {
       />
       <main>
         <nav aria-label="מיקום בעמוד" className="border-b border-(--nc-line) bg-white">
-          <ol className="mx-auto flex max-w-[820px] flex-wrap items-center gap-2 px-5 py-3 text-[13px] text-(--nc-muted) lg:max-w-[1100px] lg:px-8">
+          <ol className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-2 px-5 py-3 text-[13px] text-(--nc-muted) lg:px-8">
             <li>
               <Link href="/" className="font-semibold text-(--nc-ink) hover:text-(--nc-teal)">
                 דף הבית
@@ -109,60 +136,105 @@ export default async function HospitalPage({ params }: PageProps) {
             <li aria-current="page">מטפל ל{record.shortName}</li>
           </ol>
         </nav>
-        <LocalHero
-          kicker={`${LICENSE.statement} · רישיון ${LICENSE.number}`}
-          title={page.h1}
-          lede={page.lede}
-          whatsappMessage={page.whatsappMessage}
+
+        <LandingHero
+          eyebrow={landing.eyebrow}
+          title={landing.h1}
+          lede={landing.lede}
+          support={landing.support}
+          bullets={landing.bullets}
           formType={`hospital-${id}`}
           city={record.city}
           careType={page.careType}
           formTitle={page.formTitle}
           formDescription="השאירו שם ומספר טלפון, ורכז שירות יחזור אליכם לבדיקת זמינות באזור."
+          mobileFormCopy="השאירו שם ומספר — רכז שירות אנושי יחזור אליכם."
           showPrice
+          whatsappMessage={page.whatsappMessage}
         />
-        <section className="bg-white">
-          <div className="mx-auto max-w-[820px] px-5 py-8 lg:max-w-[1100px] lg:px-8">
-            <IncludedExcluded included={HOSPITAL_SCOPE.included} excluded={HOSPITAL_SCOPE.excluded} />
-          </div>
-        </section>
-        <section className="bg-white">
-          <div className="mx-auto max-w-[820px] px-5 py-8 lg:max-w-[1100px] lg:px-8">
-            <h2 className="text-[22px] font-bold">{record.name} — פרטים למשפחות</h2>
-            <div className="mt-3">
+
+        <Reviews />
+
+        {/* Verified hospital facts — visually distinct from company CTAs */}
+        <section className="bg-white" aria-label={`פרטי ${record.name}`}>
+          <div className="mx-auto max-w-[1240px] px-5 py-10 lg:grid lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
+            <div className="lg:col-span-4">
+              <p className="flex items-center gap-3 text-[13px] font-semibold text-(--nc-muted)">
+                <span className="h-px w-8 bg-current opacity-50" />
+                פרטי בית החולים
+              </p>
+              <h2 className="mt-3 text-[25px] font-bold leading-tight lg:text-[38px]">{record.name}</h2>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-(--nc-muted) lg:text-[17px]">
+                הפרטים אומתו מול מקורות רשמיים. לבירורי המחלקה כדאי לפנות ישירות לבית החולים — המספר מופיע משמאל.
+              </p>
+            </div>
+            <div className="mt-6 lg:col-span-8 lg:mt-0">
               <RuledFacts
                 items={[
-                  { title: "כתובת", line: `${record.address}. הפרטים אומתו מול מקורות רשמיים.` },
-                  ...(record.phoneDisplay ? [{ title: "מרכזיית בית החולים", line: `${record.phoneDisplay} — לבירורי מחלקה כדאי להתקשר ישירות לבית החולים.` }] : []),
-                  { title: "סוג בית חולים", line: record.summary },
+                  { title: "כתובת", line: record.address },
+                  ...(record.phoneDisplay
+                    ? [{ title: "מרכזיית בית החולים", line: `${record.phoneDisplay} — לבירורי מחלקה וכללי כניסה.` }]
+                    : []),
+                  { title: "סוג מוסד", line: record.summary },
                 ]}
               />
+              <a
+                href={record.officialWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-(--nc-teal) underline decoration-(--nc-teal)/40 underline-offset-4 hover:decoration-(--nc-teal)"
+              >
+                אתר בית החולים הרשמי
+              </a>
             </div>
           </div>
         </section>
-        <LocalStory
-          heading={`ליווי פרטי ב${record.shortName} — איך זה עובד`}
-          body={[...guideParagraphs, ...page.body].join(" ")}
-          asideTitle="לפני שמזמינים מטפל לבית חולים"
-          aside={HOSPITAL_GUIDE_STEPS.slice(0, 4).map((step, index) => ({
-            name: `${index + 1}. ${step.split(":")[0]}`,
-            description: step.split(":").slice(1).join(":").trim(),
-          }))}
-          formType={`hospital-${id}-story`}
+
+        <LandingBenefits
+          index="01"
+          label="השירות"
+          heading={landing.benefitsHeading}
+          intro="המטפל אינו חלק מהצוות הרפואי — הוא שם בשביל המטופל והמשפחה."
+          items={landing.benefits}
+        />
+
+        <LandingHuman
+          heading="מאחורי כל פנייה עומד אדם שמקשיב"
+          copy={`כשאתם פונים אלינו לגבי ליווי ב${record.shortName}, אתם מדברים עם רכז או רכזת שירות שמבינים את הצורך, בודקים את האפשרויות ומסייעים לכם למצוא פתרון מתאים.`}
+          afterCopy="אחרי שליחת הפרטים: רכז חוזר אליכם, שואל באיזו מחלקה המטופל מאושפז ובאילו שעות צריך מישהו — ובודק מי פנוי באזור, בלי התחייבות בשיחה הראשונה."
+        />
+
+        <LandingScope index="02" label="מה כולל השירות" heading="מה כן — ומה לא" included={HOSPITAL_SCOPE.included} excluded={HOSPITAL_SCOPE.excluded} />
+
+        <LandingProcess
+          callout={landing.processCallout}
+          callbackHeading={page.formTitle}
+          callbackCopy={`ספרו באיזו מחלקה ב${record.shortName} ובאילו שעות צריך מישהו, ונחזור אליכם עם האפשרויות.`}
+          callbackCta="השאירו פרטים לשיחה חוזרת"
+          formType={`hospital-${id}-process`}
           city={record.city}
           careType={page.careType}
-          callbackHeading={page.formTitle}
-          callbackCopy="ספרו באיזו מחלקה ובאילו שעות צריך מישהו, ונחזור אליכם עם האפשרויות."
-          callbackCta="השאירו פרטים לשיחה חוזרת"
         />
-        <section className="bg-(--nc-stone)">
-          <div className="mx-auto max-w-[820px] px-5 py-10 lg:max-w-[1100px] lg:px-8 lg:py-14">
-            <h2 className="text-[24px] font-bold lg:text-[32px]">חשוב לדעת על מלווה פרטי בבית חולים</h2>
-            <p className="mt-4 text-[16.5px] leading-[1.75] text-(--nc-ink)/90 lg:text-[18px]">{HOSPITAL_COMPANION_RULE}</p>
+
+        <LandingGuide
+          index="03"
+          label="מדריך למשפחות"
+          heading={landing.guideHeading}
+          intro={[...landing.guideIntro, ...guideParagraphs]}
+          facts={landing.guide}
+        >
+          <div className="mt-8 border-r-[3px] border-(--nc-teal) bg-(--nc-stone) px-5 py-4 lg:px-6 lg:py-5">
+            <p className="text-[14.5px] leading-relaxed text-(--nc-muted) lg:text-[15.5px]">
+              <span className="font-semibold text-(--nc-ink)">חשוב לדעת: </span>
+              {HOSPITAL_COMPANION_RULE}
+            </p>
           </div>
-        </section>
-        <RelatedLinks
-          title="עוד בנושא"
+        </LandingGuide>
+
+        <LandingRelated
+          index="04"
+          label="עוד בנושא"
+          heading="קישורים שימושיים"
           links={[
             { href: "/services/hospital-caregiver", label: "מטפל לבית חולים — מידע כללי" },
             ...(city
@@ -173,15 +245,24 @@ export default async function HospitalPage({ params }: PageProps) {
               : []),
             { href: "/services/night-caregiver", label: "השגחה בלילה בבית חולים" },
           ]}
+          note={`ליווי פרטי זמין גם בבתי חולים נוספים: ${otherHospitals.map((h) => h.label).join(" · ")}.`}
         />
-        <RelatedLinks title="בתי חולים נוספים" links={otherHospitals} />
-        <LocalClose
-          heading={`שאלות על מטפל ל${record.shortName}`}
-          faqs={page.faqs.map((item) => ({ q: item.question, a: item.answer }))}
-          defaultCity={record.city}
-          whatsappMessage={page.whatsappMessage}
+
+        <LandingLicenseTrust
+          callbackHeading={`רוצים לבדוק זמינות ליד המיטה ב${record.shortName}?`}
+          callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור — זו שיחה אנושית, לא בדיקה אוטומטית."
+          callbackCta="בדקו זמינות עם רכז שירות"
+          formType={`hospital-${id}-license`}
+        />
+
+        <LandingFaq index="05" label="שאלות" heading={`שאלות על מטפל ל${record.shortName}`} items={page.faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+
+        <LandingFinal
           formType={`hospital-${id}-final`}
           formTitle={page.formTitle}
+          city={record.city}
+          careType={page.careType}
+          whatsappMessage={page.whatsappMessage}
         />
       </main>
     </BrandFrame>
