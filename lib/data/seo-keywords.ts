@@ -18,7 +18,8 @@ export type KeywordCluster =
   | "city-night"
   | "city-hospital"
   | "hospital"
-  | "situational";
+  | "situational"
+  | "pricing";
 
 export type KeywordEntry = {
   id: number;
@@ -97,6 +98,27 @@ export const KEYWORD_MAP: KeywordEntry[] = [
   { id: 54, term: "מטפלת לכמה שעות בבית", cluster: "situational", target: "/services/hourly-caregiver", action: "new", note: "Covered by new hourly-caregiver page." },
   { id: 55, term: "מטפל מחליף לעובדת זרה", cluster: "situational", target: "/services/substitute-caregiver", action: "enhanced", note: "Added foreign-worker replacement FAQ." },
   { id: 56, term: "מטפל ליום אחד", cluster: "situational", target: "/services/substitute-caregiver", action: "existing", note: "Existing FAQ covers single-day replacement." },
+
+  // ── Cluster 7: pricing terms (WP-SEO-PRICING-01) ──────────────────────
+  { id: 57, term: "עלות מטפלת סיעודית", cluster: "pricing", target: "/prices/caregiver", action: "new", note: "Dedicated general pricing page - primary keyword." },
+  { id: 58, term: "כמה עולה מטפל סיעודי פרטי", cluster: "pricing", target: "/prices/caregiver", action: "new", note: "General pricing page." },
+  { id: 59, term: "מטפלת פרטית מחיר לשעה", cluster: "pricing", target: "/prices/caregiver", action: "new", note: "General pricing page." },
+  { id: 60, term: "מחיר מטפלת סיעודית ישראלית", cluster: "pricing", target: "/prices/caregiver", action: "new", note: "General pricing page." },
+  { id: 61, term: "מטפל סיעודי לפי שעות מחיר", cluster: "pricing", target: "/prices/caregiver", action: "new", note: "General pricing page." },
+  { id: 62, term: "עלות מטפלת לקשיש", cluster: "pricing", target: "/prices/caregiver", action: "new", note: "General pricing page." },
+  { id: 63, term: "טיפול סיעודי פרטי מחיר", cluster: "pricing", target: "/prices/caregiver", action: "new", note: "General pricing page." },
+  { id: 64, term: "מטפלת לילה מחיר", cluster: "pricing", target: "/prices/night-caregiver", action: "new", note: "Dedicated night pricing page - primary keyword." },
+  { id: 65, term: "כמה עולה מטפלת לילה", cluster: "pricing", target: "/prices/night-caregiver", action: "new", note: "Night pricing page." },
+  { id: 66, term: "עלות השגחת לילה", cluster: "pricing", target: "/prices/night-caregiver", action: "new", note: "Night pricing page." },
+  { id: 67, term: "מטפלת לילה למבוגר מחיר", cluster: "pricing", target: "/prices/night-caregiver", action: "new", note: "Night pricing page." },
+  { id: 68, term: "מטפלת לילה לקשיש", cluster: "pricing", target: "/prices/night-caregiver", action: "new", note: "Night pricing page." },
+  { id: 69, term: "מטפלת לילה בבית", cluster: "pricing", target: "/prices/night-caregiver", action: "new", note: "Night pricing page." },
+  { id: 70, term: "השגחה פרטית בבית חולים מחיר", cluster: "pricing", target: "/prices/hospital-caregiver", action: "new", note: "Dedicated hospital pricing page - primary keyword." },
+  { id: 71, term: "כמה עולה השגחה פרטית בבית חולים", cluster: "pricing", target: "/prices/hospital-caregiver", action: "new", note: "Hospital pricing page." },
+  { id: 72, term: "מטפלת לילה בבית חולים מחיר", cluster: "pricing", target: "/prices/hospital-caregiver", action: "new", note: "Hospital pricing page." },
+  { id: 73, term: "מטפל פרטי לבית חולים מחיר", cluster: "pricing", target: "/prices/hospital-caregiver", action: "new", note: "Hospital pricing page." },
+  { id: 74, term: "עלות מלווה בבית חולים", cluster: "pricing", target: "/prices/hospital-caregiver", action: "new", note: "Hospital pricing page." },
+  { id: 75, term: "השגחה פרטית למאושפז", cluster: "pricing", target: "/prices/hospital-caregiver", action: "new", note: "Hospital pricing page." },
 ];
 
 export const KEYWORD_COUNT = KEYWORD_MAP.length;

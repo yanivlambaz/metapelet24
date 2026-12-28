@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/constants";
 import { citySlugs } from "@/lib/data/cities";
 import { serviceSlugs } from "@/lib/data/services";
 import { hospitalPageSlugs } from "@/lib/data/hospital-pages";
+import { pricingSlugs } from "@/lib/data/pricing-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -28,6 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const pricingPages = pricingSlugs.map((pricing) => ({
+    url: `${SITE_URL}/prices/${pricing}`,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
   const legalPages = ["privacy-policy", "terms", "accessibility"].map((slug) => ({
     url: `${SITE_URL}/${slug}`,
     lastModified: now,
@@ -45,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cityPages,
     ...servicePages,
     ...hospitalPages,
+    ...pricingPages,
     {
       url: `${SITE_URL}/mishpacha-shniya`,
       lastModified: now,

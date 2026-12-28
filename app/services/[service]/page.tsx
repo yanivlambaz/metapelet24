@@ -67,6 +67,15 @@ export default async function ServicePage({ params }: PageProps) {
     .filter((item) => item.slug !== service.slug)
     .map((item) => ({ href: `/services/${item.slug}`, label: item.name }));
 
+  // Contextual pricing-page link for the services with a dedicated pricing page.
+  const pricingLinkByService: Record<string, { href: string; label: string }> = {
+    "nursing-caregiver": { href: "/prices/caregiver", label: "כמה עולה מטפלת סיעודית? עלות ותמחור" },
+    "night-caregiver": { href: "/prices/night-caregiver", label: "כמה עולה מטפלת לילה? מחיר ותוספות" },
+    "hospital-caregiver": { href: "/prices/hospital-caregiver", label: "כמה עולה השגחה בבית חולים? תמחור" },
+  };
+  const pricingLink = pricingLinkByService[service.slug];
+  const relatedLinks = pricingLink ? [pricingLink, ...others.slice(0, 5)] : others.slice(0, 6);
+
   // Hourly "from" pricing is only shown for services priced by the hour.
   // Live-in (24/7) and Shabbat/holiday arrangements are quoted per case in a call.
   const hourlyPriced = !["live-in-caregiver", "weekend-caregiver"].includes(service.slug);
@@ -147,7 +156,7 @@ export default async function ServicePage({ params }: PageProps) {
           index="04"
           label="עוד שירותים"
           heading="שירותים שמשפחות שואלים עליהם"
-          links={others.slice(0, 6)}
+          links={relatedLinks}
           note={`מתלבטים איזה שירות מתאים? ספרו מה קורה בשיחה עם רכז השירות - ונבנה את זה יחד. השירות זמין בכל הארץ, בין היתר ב${Object.values(cities)
             .slice(0, 4)
             .map((c) => c.name)

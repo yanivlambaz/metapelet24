@@ -395,6 +395,13 @@ export default function BrandHome() {
             </div>
             <div className="mt-5 lg:col-span-8 lg:mt-0">
               <FaqList items={HOME_FAQ} />
+              <p className="mt-5 text-[14.5px] text-(--nc-muted)">
+                שואלים כמה זה עולה?{" "}
+                <Link href="/prices/caregiver" className="font-semibold text-(--nc-ink) underline decoration-(--nc-ink)/30 underline-offset-4 hover:text-(--nc-teal)">
+                  עלות מטפלת סיעודית - מבנה התמחור המלא
+                </Link>{" "}
+                - מה כלול במחיר ומתי נוספות תוספות.
+              </p>
             </div>
           </div>
         </section>
