@@ -5,6 +5,8 @@ import { BrandFrame, IncludedExcluded, LocalClose, LocalHero, PlaceList, Related
 import { CityArticle, CityBreadcrumb } from "@/components/brand/CityArticle";
 import { LICENSE } from "@/components/brand/content";
 import { cityScope } from "@/lib/data/service-cro";
+import { cityHospitalPages } from "@/lib/data/city-service";
+import { getHospital } from "@/lib/data/hospitals";
 import { getCityGuide } from "@/lib/data/city-guides";
 import { citySlugs, getCity } from "@/lib/data/cities";
 import { breadcrumbSchema, cityServiceSchema, faqSchema, webPageSchema } from "@/lib/schema";
@@ -51,6 +53,10 @@ export default async function CityPage({ params }: PageProps) {
   const scope = cityScope(city.name);
   const pageUrl = `${SITE_URL}/${slug}`;
   const whatsappMessage = guide.whatsappMessage;
+  const cityHospitalLinks = (cityHospitalPages[slug] ?? []).map((id) => {
+    const hospital = getHospital(id);
+    return { href: `/hospitals/${id}`, label: `מטפל ל${hospital.shortName}` };
+  });
 
   return (
     <BrandFrame>
@@ -94,11 +100,16 @@ export default async function CityPage({ params }: PageProps) {
           title="עוד על השירות"
           links={[
             { href: "/", label: "למידע נוסף על השירותים שלנו" },
+            { href: `/${city.slug}/hospital-caregiver`, label: `מטפל לבית חולים ב${city.name}` },
+            { href: `/${city.slug}/night-caregiver`, label: `מטפלת ללילה ב${city.name}` },
             { href: "/services/hospital-caregiver", label: "מטפל לבית חולים" },
             { href: "/services/night-caregiver", label: "השגחה בלילה" },
             { href: "/services/elderly", label: "טיפול בקשישים" },
           ]}
         />
+        {cityHospitalLinks.length > 0 ? (
+          <RelatedLinks title={`בתי חולים באזור ${city.name}`} links={cityHospitalLinks} />
+        ) : null}
         <LocalClose
           heading={`שאלות על מטפלת פרטית ב${city.name}`}
           faqs={guide.faqs.map((item) => ({ q: item.question, a: item.answer }))}

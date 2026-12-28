@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
 import { citySlugs } from "@/lib/data/cities";
 import { serviceSlugs } from "@/lib/data/services";
+import { cityServiceCombos } from "@/lib/data/city-service";
+import { hospitalPageSlugs } from "@/lib/data/hospital-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -20,6 +22,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  const cityServicePages = cityServiceCombos.map((combo) => ({
+    url: `${SITE_URL}/${combo.citySlug}/${combo.serviceSlug}`,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  const hospitalPages = hospitalPageSlugs.map((hospital) => ({
+    url: `${SITE_URL}/hospitals/${hospital}`,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
   const legalPages = ["privacy-policy", "terms", "accessibility"].map((slug) => ({
     url: `${SITE_URL}/${slug}`,
     lastModified: now,
@@ -36,6 +52,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...cityPages,
     ...servicePages,
+    ...cityServicePages,
+    ...hospitalPages,
     {
       url: `${SITE_URL}/mishpacha-shniya`,
       lastModified: now,

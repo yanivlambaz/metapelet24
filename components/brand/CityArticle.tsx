@@ -17,6 +17,10 @@ const SERVICE_LINKS = [
   { href: "/services/night-caregiver", label: "מטפלת ללילה" },
   { href: "/services/post-surgery", label: "מטפל אחרי ניתוח וליווי אחרי אשפוז" },
   { href: "/services/elderly", label: "טיפול בקשישים" },
+  { href: "/services/nursing-caregiver", label: "מטפלת סיעודית" },
+  { href: "/services/hourly-caregiver", label: "מטפלת לשעות" },
+  { href: "/services/live-in-caregiver", label: "מטפלת 24/7 לשהות מלאה" },
+  { href: "/services/weekend-caregiver", label: "מטפלת לשבת וחגים" },
   { href: "/services/substitute-caregiver", label: "מטפל מחליף" },
 ];
 
