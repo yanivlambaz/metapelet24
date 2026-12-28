@@ -10,7 +10,7 @@ export default function CityLinksGrid() {
         <MotionReveal className="mb-10 text-center">
           <h2 className="text-2xl font-bold text-primary sm:text-3xl">אנו משרתים את כל הארץ</h2>
           <p className="mt-3 text-muted">
-            מטפלת פרטית בזמינות מיידית בכל רחבי ישראל — מהצפון ועד הנגב
+            מטפלת פרטית בזמינות מיידית בכל רחבי ישראל - מהצפון ועד הנגב
           </p>
         </MotionReveal>
 
@@ -29,7 +29,7 @@ export default function CityLinksGrid() {
 
         <MotionReveal className="mt-8 text-center">
           <p className="text-base text-slate-700 sm:text-lg">
-            ועוד עשרות ערים ויישובים ברחבי הארץ — התקשר ונבדוק זמינות באזורך
+            ועוד עשרות ערים ויישובים ברחבי הארץ - התקשר ונבדוק זמינות באזורך
           </p>
           <a
             href={PHONE_HREF}

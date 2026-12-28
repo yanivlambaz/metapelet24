@@ -221,7 +221,7 @@ export function MobileCallBar({
         </div>
       ) : null}
 
-      {/* Desktop: single discreet WhatsApp float — no second phone bubble */}
+      {/* Desktop: single discreet WhatsApp float - no second phone bubble */}
       <a
         href={whatsappHref}
         target="_blank"

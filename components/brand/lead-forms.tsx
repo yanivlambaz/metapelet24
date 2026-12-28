@@ -410,7 +410,7 @@ export function StepLeadForm({
   );
 }
 
-/** Optional timed popup — prefer user-initiated CallbackProvider modal. */
+/** Optional timed popup - prefer user-initiated CallbackProvider modal. */
 export function CallbackPopup({ formType }: { formType: string }) {
   const popup = useTimedPopup();
   const titleId = useId();
@@ -441,7 +441,7 @@ export function CallbackPopup({ formType }: { formType: string }) {
         <h2 id={titleId} className="pl-10 text-[21px] font-bold leading-tight">
           רוצים שנחזור אליכם?
         </h2>
-        <p className="mt-1.5 text-[15px] text-(--nc-muted)">{PROMISES.human}. השאירו שם וטלפון — שיחה ראשונית ללא התחייבות.</p>
+        <p className="mt-1.5 text-[15px] text-(--nc-muted)">{PROMISES.human}. השאירו שם וטלפון - שיחה ראשונית ללא התחייבות.</p>
         <div className="mt-4">
           <QuickLeadForm
             formId="popup-lead-form"

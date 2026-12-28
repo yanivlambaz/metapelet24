@@ -11,7 +11,7 @@ export default function LpHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/95 backdrop-blur-md">
       <div className="container-main flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="shrink-0" aria-label="מטפלת 24 — לאתר הראשי">
+        <Link href="/" className="shrink-0" aria-label="מטפלת 24 - לאתר הראשי">
           <Logo className="shrink-0" />
         </Link>
         <div className="flex items-center gap-2">

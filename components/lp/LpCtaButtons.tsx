@@ -23,7 +23,7 @@ export default function LpCtaButtons({
         <PhoneIcon className="h-5 w-5" />
         {showPhoneNumber ? (
           <>
-            התקשרו עכשיו — <span dir="ltr">{PHONE_DISPLAY}</span>
+            התקשרו עכשיו - <span dir="ltr">{PHONE_DISPLAY}</span>
           </>
         ) : (
           "התקשרו עכשיו"

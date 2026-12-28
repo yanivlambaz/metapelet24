@@ -9,7 +9,7 @@ export default function UrgencyBanner() {
       aria-label={`התקשרו עכשיו ${PHONE_DISPLAY}`}
     >
       <PhoneIcon className="h-4 w-4 shrink-0" />
-      <span>צריכים מטפל/ת דחוף? מענה אנושי מיידי —</span>
+      <span>צריכים מטפל/ת דחוף? מענה אנושי מיידי -</span>
       <span dir="ltr" className="font-extrabold underline underline-offset-2">
         {PHONE_DISPLAY}
       </span>

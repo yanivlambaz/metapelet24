@@ -1,11 +1,11 @@
 /**
- * WP-SEO-LANDING-01 — high-intent search-term map (56 terms).
+ * WP-SEO-LANDING-01 - high-intent search-term map (56 terms).
  *
  * Single source of truth for the SEO landing-page expansion.
  * Every term maps to exactly one target URL with an explicit action:
- * - "existing"  — page already targets this term (verified copy/metadata).
- * - "enhanced"  — existing page extended in this task (copy/FAQ/links).
- * - "new"       — dedicated landing page created in this task.
+ * - "existing"  - page already targets this term (verified copy/metadata).
+ * - "enhanced"  - existing page extended in this task (copy/FAQ/links).
+ * - "new"       - dedicated landing page created in this task.
  *
  * Keep this file in sync with the coverage report under review/seo-landing-01/.
  */
@@ -31,7 +31,7 @@ export type KeywordEntry = {
 
 export const KEYWORD_MAP: KeywordEntry[] = [
   // ── Cluster 1: national service terms (14) ─────────────────────────────
-  { id: 1, term: "מטפלת פרטית", cluster: "national-service", target: "/", action: "existing", note: "Homepage — primary national term, existing H1 and metadata." },
+  { id: 1, term: "מטפלת פרטית", cluster: "national-service", target: "/", action: "existing", note: "Homepage - primary national term, existing H1 and metadata." },
   { id: 2, term: "מטפלת ללילה", cluster: "national-service", target: "/services/night-caregiver", action: "existing", note: "Dedicated service page." },
   { id: 3, term: "מטפל לבית חולים", cluster: "national-service", target: "/services/hospital-caregiver", action: "existing", note: "Dedicated service page." },
   { id: 4, term: "מטפל אחרי ניתוח", cluster: "national-service", target: "/services/post-surgery", action: "existing", note: "Dedicated service page." },
@@ -39,9 +39,9 @@ export const KEYWORD_MAP: KeywordEntry[] = [
   { id: 6, term: "מטפל לקשיש", cluster: "national-service", target: "/services/elderly", action: "existing", note: "Dedicated service page." },
   { id: 7, term: "מטפל מחליף", cluster: "national-service", target: "/services/substitute-caregiver", action: "existing", note: "Dedicated service page." },
   { id: 8, term: "מטפלת סיעודית", cluster: "national-service", target: "/services/nursing-caregiver", action: "new", note: "High-volume national term with no dedicated page." },
-  { id: 9, term: "מטפלת לשעות", cluster: "national-service", target: "/services/hourly-caregiver", action: "new", note: "Hourly caregiver intent — distinct conversion path." },
+  { id: 9, term: "מטפלת לשעות", cluster: "national-service", target: "/services/hourly-caregiver", action: "new", note: "Hourly caregiver intent - distinct conversion path." },
   { id: 10, term: "מטפלת 24/7", cluster: "national-service", target: "/services/live-in-caregiver", action: "new", note: "Live-in / full-presence intent." },
-  { id: 11, term: "מטפלת לשבת וחגים", cluster: "national-service", target: "/services/weekend-caregiver", action: "new", note: "Shabbat/holiday coverage — recurring seasonal need." },
+  { id: 11, term: "מטפלת לשבת וחגים", cluster: "national-service", target: "/services/weekend-caregiver", action: "new", note: "Shabbat/holiday coverage - recurring seasonal need." },
   { id: 12, term: "מטפלת לאחר אשפוז", cluster: "national-service", target: "/services/post-surgery", action: "enhanced", note: "Added after-hospitalization FAQ and copy variant." },
   { id: 13, term: "מחיר מטפלת פרטית", cluster: "national-service", target: "/services/night-caregiver", action: "enhanced", note: "Transparent pricing FAQ (PRICE_FROM_TEXT) across service pages." },
   { id: 14, term: "מטפלת ישראלית דוברת עברית", cluster: "national-service", target: "/", action: "existing", note: "Homepage core differentiator." },
@@ -56,7 +56,7 @@ export const KEYWORD_MAP: KeywordEntry[] = [
   { id: 21, term: "מטפלת פרטית בנתניה", cluster: "city", target: "/netanya", action: "enhanced", note: "Existing city page + new combo links." },
   { id: 22, term: "מטפלת פרטית באשדוד", cluster: "city", target: "/ashdod", action: "enhanced", note: "Existing city page + new combo links." },
 
-  // ── Cluster 3: night caregiver × city (8) — consolidated into city pages ──
+  // ── Cluster 3: night caregiver × city (8) - consolidated into city pages ──
   { id: 23, term: "מטפלת ללילה בתל אביב", cluster: "city-night", target: "/tel-aviv#night-care", action: "consolidated", note: "Dedicated page was 60-66% similar to siblings (doorway risk); targeting moved to a night-care section on the strong city page." },
   { id: 24, term: "מטפלת ללילה בירושלים", cluster: "city-night", target: "/jerusalem#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
   { id: 25, term: "מטפלת ללילה בחיפה", cluster: "city-night", target: "/haifa#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
@@ -66,7 +66,7 @@ export const KEYWORD_MAP: KeywordEntry[] = [
   { id: 29, term: "מטפלת ללילה בנתניה", cluster: "city-night", target: "/netanya#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
   { id: 30, term: "מטפלת ללילה באשדוד", cluster: "city-night", target: "/ashdod#night-care", action: "consolidated", note: "Consolidated into city page night-care section (QA WP-02)." },
 
-  // ── Cluster 4: hospital caregiver × city (8) — consolidated into city pages ──
+  // ── Cluster 4: hospital caregiver × city (8) - consolidated into city pages ──
   { id: 31, term: "מטפל לבית חולים בתל אביב", cluster: "city-hospital", target: "/tel-aviv#hospital-care", action: "consolidated", note: "Dedicated page was 63-68% similar to siblings (doorway risk); targeting moved to a hospital-care section on the strong city page." },
   { id: 32, term: "מטפל לבית חולים בירושלים", cluster: "city-hospital", target: "/jerusalem#hospital-care", action: "consolidated", note: "Consolidated into city page hospital-care section (QA WP-02)." },
   { id: 33, term: "מטפל לבית חולים בחיפה", cluster: "city-hospital", target: "/haifa#hospital-care", action: "consolidated", note: "Consolidated into city page hospital-care section (QA WP-02)." },

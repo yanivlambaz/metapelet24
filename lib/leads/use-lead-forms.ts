@@ -8,7 +8,7 @@ import { formLocationFromId, trackGenerateLead, trackLeadEvent } from "@/lib/lea
 /** CRM-facing message intros. Changing these changes what the CRM and WhatsApp receive. */
 export const LEAD_MESSAGE_INTRO = {
   site: "שלום, התקבלה פנייה חדשה מאתר המרכז הארצי לשירותי מטפלים.",
-  landingPage: "שלום, התקבלה פנייה חדשה מדף נחיתה — המרכז הארצי לשירותי מטפלים.",
+  landingPage: "שלום, התקבלה פנייה חדשה מדף נחיתה - המרכז הארצי לשירותי מטפלים.",
 } as const;
 
 /** `label` is sent to the CRM as "שירות מבוקש". */

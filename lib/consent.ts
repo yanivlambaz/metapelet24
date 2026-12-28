@@ -1,5 +1,5 @@
 /**
- * Cookie consent — single source of truth.
+ * Cookie consent - single source of truth.
  *
  * The stored shape is also read synchronously by the inline consent-default
  * script in app/layout.tsx (before GTM loads). Keep key/shape in sync.
@@ -55,7 +55,7 @@ export function saveConsent(preferences: ConsentPreferences): void {
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(record));
   } catch {
-    // Storage unavailable (private mode / blocked) — consent still applied for session.
+    // Storage unavailable (private mode / blocked) - consent still applied for session.
   }
 }
 

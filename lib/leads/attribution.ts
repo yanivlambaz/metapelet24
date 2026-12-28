@@ -67,7 +67,7 @@ export function hasAttributionFields(data: LeadAttribution | null | undefined): 
   return ATTRIBUTION_PARAM_KEYS.some((key) => Boolean(data[key]?.trim()));
 }
 
-/** Sanitize an attribution object — unknown keys dropped, invalid values removed. */
+/** Sanitize an attribution object - unknown keys dropped, invalid values removed. */
 export function validateAttribution(input: unknown): LeadAttribution | undefined {
   if (!input || typeof input !== "object") return undefined;
 
@@ -117,7 +117,7 @@ export function persistAttribution(data: LeadAttribution): void {
   try {
     sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(data));
   } catch {
-    // Storage unavailable — lead submission still works.
+    // Storage unavailable - lead submission still works.
   }
 }
 

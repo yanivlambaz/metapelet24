@@ -71,7 +71,7 @@ export default function SecondFamily() {
 
                 <div className="mt-5 rounded-[4px] border border-(--nc-line) bg-white p-5 lg:hidden">
                   <p className="text-[18px] font-bold">רוצים שנדאג גם להורים שלכם?</p>
-                  <p className="mt-1 text-[14px] text-(--nc-muted)">השאירו שם ומספר — נחזור אליכם על משפחה שנייה.</p>
+                  <p className="mt-1 text-[14px] text-(--nc-muted)">השאירו שם ומספר - נחזור אליכם על משפחה שנייה.</p>
                   <div className="mt-4">
                     <SecondFamilyForm formId="sf-hero-mobile" />
                   </div>
@@ -277,7 +277,7 @@ export default function SecondFamily() {
           {...familyPhone}
           formType="second-family-mobile"
           callbackHeading="רוצים שנדאג גם להורים שלכם?"
-          callbackDescription="השאירו שם ומספר — נחזור אליכם על משפחה שנייה."
+          callbackDescription="השאירו שם ומספר - נחזור אליכם על משפחה שנייה."
           callbackButtonLabel="חזרו אליי"
           intro={SECOND_FAMILY_CRM_INTRO}
         />

@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const HOSPITAL_SCOPE = {
   included: [
     "השגחה וישיבה ליד המטופל במחלקה",
-    "עזרה באכילה, בשתייה ובהתניידות — לפי מה שהמחלקה מתירה",
+    "עזרה באכילה, בשתייה ובהתניידות - לפי מה שהמחלקה מתירה",
     "ליווי לבדיקות בתוך בית החולים",
     "תזכורת לתרופות בלבד, בלי מתן התרופה",
   ],
@@ -148,14 +148,14 @@ export default async function HospitalPage({ params }: PageProps) {
           careType={page.careType}
           formTitle={page.formTitle}
           formDescription="השאירו שם ומספר טלפון, ורכז שירות יחזור אליכם לבדיקת זמינות באזור."
-          mobileFormCopy="השאירו שם ומספר — רכז שירות אנושי יחזור אליכם."
+          mobileFormCopy="השאירו שם ומספר - רכז שירות אנושי יחזור אליכם."
           showPrice
           whatsappMessage={page.whatsappMessage}
         />
 
         <Reviews />
 
-        {/* Verified hospital facts — visually distinct from company CTAs */}
+        {/* Verified hospital facts - visually distinct from company CTAs */}
         <section className="bg-white" aria-label={`פרטי ${record.name}`}>
           <div className="mx-auto max-w-[1240px] px-5 py-10 lg:grid lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
             <div className="lg:col-span-4">
@@ -165,7 +165,7 @@ export default async function HospitalPage({ params }: PageProps) {
               </p>
               <h2 className="mt-3 text-[25px] font-bold leading-tight lg:text-[38px]">{record.name}</h2>
               <p className="mt-3 text-[15.5px] leading-relaxed text-(--nc-muted) lg:text-[17px]">
-                הפרטים אומתו מול מקורות רשמיים. לבירורי המחלקה כדאי לפנות ישירות לבית החולים — המספר מופיע משמאל.
+                הפרטים אומתו מול מקורות רשמיים. לבירורי המחלקה כדאי לפנות ישירות לבית החולים - המספר מופיע משמאל.
               </p>
             </div>
             <div className="mt-6 lg:col-span-8 lg:mt-0">
@@ -173,7 +173,7 @@ export default async function HospitalPage({ params }: PageProps) {
                 items={[
                   { title: "כתובת", line: record.address },
                   ...(record.phoneDisplay
-                    ? [{ title: "מרכזיית בית החולים", line: `${record.phoneDisplay} — לבירורי מחלקה וכללי כניסה.` }]
+                    ? [{ title: "מרכזיית בית החולים", line: `${record.phoneDisplay} - לבירורי מחלקה וכללי כניסה.` }]
                     : []),
                   { title: "סוג מוסד", line: record.summary },
                 ]}
@@ -194,17 +194,17 @@ export default async function HospitalPage({ params }: PageProps) {
           index="01"
           label="השירות"
           heading={landing.benefitsHeading}
-          intro="המטפל אינו חלק מהצוות הרפואי — הוא שם בשביל המטופל והמשפחה."
+          intro="המטפל אינו חלק מהצוות הרפואי - הוא שם בשביל המטופל והמשפחה."
           items={landing.benefits}
         />
 
         <LandingHuman
           heading="מאחורי כל פנייה עומד אדם שמקשיב"
           copy={`כשאתם פונים אלינו לגבי ליווי ב${record.shortName}, אתם מדברים עם רכז או רכזת שירות שמבינים את הצורך, בודקים את האפשרויות ומסייעים לכם למצוא פתרון מתאים.`}
-          afterCopy="אחרי שליחת הפרטים: רכז חוזר אליכם, שואל באיזו מחלקה המטופל מאושפז ובאילו שעות צריך מישהו — ובודק מי פנוי באזור, בלי התחייבות בשיחה הראשונה."
+          afterCopy="אחרי שליחת הפרטים: רכז חוזר אליכם, שואל באיזו מחלקה המטופל מאושפז ובאילו שעות צריך מישהו - ובודק מי פנוי באזור, בלי התחייבות בשיחה הראשונה."
         />
 
-        <LandingScope index="02" label="מה כולל השירות" heading="מה כן — ומה לא" included={HOSPITAL_SCOPE.included} excluded={HOSPITAL_SCOPE.excluded} />
+        <LandingScope index="02" label="מה כולל השירות" heading="מה כן - ומה לא" included={HOSPITAL_SCOPE.included} excluded={HOSPITAL_SCOPE.excluded} />
 
         <LandingProcess
           callout={landing.processCallout}
@@ -236,7 +236,7 @@ export default async function HospitalPage({ params }: PageProps) {
           label="עוד בנושא"
           heading="קישורים שימושיים"
           links={[
-            { href: "/services/hospital-caregiver", label: "מטפל לבית חולים — מידע כללי" },
+            { href: "/services/hospital-caregiver", label: "מטפל לבית חולים - מידע כללי" },
             ...(city
               ? [
                   { href: `/${page.citySlug}`, label: `מטפלת פרטית ב${city.name}` },
@@ -250,7 +250,7 @@ export default async function HospitalPage({ params }: PageProps) {
 
         <LandingLicenseTrust
           callbackHeading={`רוצים לבדוק זמינות ליד המיטה ב${record.shortName}?`}
-          callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור — זו שיחה אנושית, לא בדיקה אוטומטית."
+          callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור - זו שיחה אנושית, לא בדיקה אוטומטית."
           callbackCta="בדקו זמינות עם רכז שירות"
           formType={`hospital-${id}-license`}
         />

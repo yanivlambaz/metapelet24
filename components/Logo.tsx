@@ -16,7 +16,7 @@ export default function Logo({ variant = "default", className = "" }: LogoProps)
       className={className}
       style={{ textAlign: "right", lineHeight: 1.2 }}
       role="img"
-      aria-label="מטפלת 24 — זמינות מיידית"
+      aria-label="מטפלת 24 - זמינות מיידית"
     >
       <div>
         <span style={{ color: heartColor, fontSize: "18px" }}>♥ </span>

@@ -23,7 +23,7 @@ import { CroppedImage, FaqList, LicensePanel, ProcessList, SectionLabel } from "
 import { IncludedExcluded, RuledFacts } from "./BrandLocal";
 
 /**
- * WP-SEO-LANDING-03 — shared homepage-parity sections for internal landing pages.
+ * WP-SEO-LANDING-03 - shared homepage-parity sections for internal landing pages.
  *
  * Every section mirrors the approved homepage composition (BrandHome.tsx):
  * same palette, typography, spacing, CTA styles and conversion architecture,
@@ -138,7 +138,7 @@ export function LandingHero({
             <span className="font-semibold text-(--nc-ink)">{lede}</span>
           </p>
 
-          {/* Mobile: form immediately after headline — before imagery */}
+          {/* Mobile: form immediately after headline - before imagery */}
           <div className="mt-3 lg:hidden">
             <LeadCaptureCard
               formId="landing-hero-mobile"
@@ -208,7 +208,7 @@ export function LandingHero({
   );
 }
 
-/* ---------- Section A — benefits (homepage services-grid style) ---------- */
+/* ---------- Section A - benefits (homepage services-grid style) ---------- */
 
 export function LandingBenefits({
   index,
@@ -252,7 +252,7 @@ export function LandingBenefits({
   );
 }
 
-/* ---------- Section B — human trust (homepage navy band) ---------- */
+/* ---------- Section B - human trust (homepage navy band) ---------- */
 
 export function LandingHuman({
   heading,
@@ -270,7 +270,7 @@ export function LandingHuman({
           <CroppedImage alt={IMAGES.humanAlt} mobile={IMAGES.human} sizes="(max-width: 767px) 420px, (max-width: 1023px) 768px, 720px" />
         </div>
         <div className="px-5 py-9 lg:col-span-5 lg:px-14 lg:py-12">
-          <SectionLabel index="—" className="lg:text-[#7FC8BC]">
+          <SectionLabel index="-" className="lg:text-[#7FC8BC]">
             אנשים, לא מוקד
           </SectionLabel>
           <h2 className="mt-3 text-[24px] font-bold leading-snug lg:text-[32px]">{heading}</h2>
@@ -284,7 +284,7 @@ export function LandingHuman({
   );
 }
 
-/* ---------- Section C — what the service includes ---------- */
+/* ---------- Section C - what the service includes ---------- */
 
 export function LandingScope({
   index,
@@ -306,7 +306,7 @@ export function LandingScope({
           <SectionLabel index={index}>{label}</SectionLabel>
           <h2 className={H2}>{heading}</h2>
           <p className="mt-3 text-[15.5px] leading-relaxed text-(--nc-muted) lg:text-[17px]">
-            שקיפות מלאה לפני שמתחייבים — מה כן נעשה, ומה נשאר בידי אנשי מקצוע רפואיים.
+            שקיפות מלאה לפני שמתחייבים - מה כן נעשה, ומה נשאר בידי אנשי מקצוע רפואיים.
           </p>
         </div>
         <div className="mt-6 lg:col-span-8 lg:mt-0">
@@ -317,7 +317,7 @@ export function LandingScope({
   );
 }
 
-/* ---------- Section D — how the process works (homepage process) ---------- */
+/* ---------- Section D - how the process works (homepage process) ---------- */
 
 export function LandingProcess({
   callout,
@@ -341,11 +341,11 @@ export function LandingProcess({
       <div className={`${SECTION} py-10 lg:py-20`}>
         <div className="lg:flex lg:items-end lg:justify-between">
           <div>
-            <SectionLabel index="—">איך זה עובד</SectionLabel>
+            <SectionLabel index="-">איך זה עובד</SectionLabel>
             <h2 className={H2}>מה קורה אחרי שמשאירים פרטים</h2>
           </div>
           <p className="mt-2 text-[15px] text-(--nc-muted) lg:mt-0 lg:max-w-sm lg:text-[16px]">
-            משאירים שם וטלפון — רכז שירות חוזר אליכם, מבין את הצורך ובודק אפשרויות מתאימות.
+            משאירים שם וטלפון - רכז שירות חוזר אליכם, מבין את הצורך ובודק אפשרויות מתאימות.
           </p>
         </div>
         <div className="mt-7 lg:mt-12">
@@ -372,7 +372,7 @@ export function LandingProcess({
   );
 }
 
-/* ---------- Section E — practical guidance ---------- */
+/* ---------- Section E - practical guidance ---------- */
 
 export function LandingGuide({
   index,
@@ -412,7 +412,7 @@ export function LandingGuide({
   );
 }
 
-/* ---------- Section F — related services (homepage coverage style) ---------- */
+/* ---------- Section F - related services (homepage coverage style) ---------- */
 
 export function LandingRelated({
   index,
@@ -452,7 +452,7 @@ export function LandingRelated({
   );
 }
 
-/* ---------- Section G — license & trust (homepage section) ---------- */
+/* ---------- Section G - license & trust (homepage section) ---------- */
 
 export function LandingLicenseTrust({
   callbackHeading,
@@ -469,7 +469,7 @@ export function LandingLicenseTrust({
     <section id="license" className="scroll-mt-24 border-y border-(--nc-line) bg-white">
       <div className={`${SECTION} py-10 lg:grid lg:grid-cols-12 lg:gap-14 lg:py-20`}>
         <div className="lg:col-span-7">
-          <SectionLabel index="—">רישיון ופיקוח</SectionLabel>
+          <SectionLabel index="-">רישיון ופיקוח</SectionLabel>
           <h2 className={H2}>למה משפחות סומכות עלינו</h2>
           <ul className="mt-6 grid gap-5 lg:mt-10 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-8">
             {TRUST_POINTS.map((p) => (
@@ -494,7 +494,7 @@ export function LandingLicenseTrust({
   );
 }
 
-/* ---------- Section H — FAQ ---------- */
+/* ---------- Section H - FAQ ---------- */
 
 export function LandingFaq({ index, label, heading, items }: { index: string; label: string; heading: string; items: FaqItem[] }) {
   return (
@@ -512,7 +512,7 @@ export function LandingFaq({ index, label, heading, items }: { index: string; la
   );
 }
 
-/* ---------- Section I — final conversion (homepage final section) ---------- */
+/* ---------- Section I - final conversion (homepage final section) ---------- */
 
 export function LandingFinal({
   formType,
@@ -531,7 +531,7 @@ export function LandingFinal({
     <section id="lead-form" className="scroll-mt-24 bg-(--nc-ink) text-white">
       <div className={`${SECTION} py-11 lg:grid lg:grid-cols-12 lg:gap-14 lg:py-20`}>
         <div className="lg:col-span-5">
-          <h2 className="text-[27px] font-bold leading-tight lg:text-[40px]">השאירו מספר טלפון — ונחזור אליכם</h2>
+          <h2 className="text-[27px] font-bold leading-tight lg:text-[40px]">השאירו מספר טלפון - ונחזור אליכם</h2>
           <p className="mt-2.5 text-[16px] text-white/75 lg:mt-4 lg:text-[18px]">
             שם ומספר מספיקים. רכז שירות יבין את הצורך ויבדוק אפשרויות מתאימות. שיחה ראשונית ללא התחייבות.
           </p>

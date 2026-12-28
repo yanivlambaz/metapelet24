@@ -42,7 +42,7 @@ function ExitIntentForm({
           <>
             <h3 className="text-xl font-bold text-primary">רוצים לדבר עכשיו?</h3>
             <p className="mt-2 text-sm text-muted">
-              מענה אנושי מיידי — בלי מוקד אוטומטי. הדרך המהירה ביותר היא טלפון.
+              מענה אנושי מיידי - בלי מוקד אוטומטי. הדרך המהירה ביותר היא טלפון.
             </p>
             <a href={PHONE_HREF} className="btn-urgent mt-4 w-full">
               <PhoneIcon className="h-5 w-5" />
@@ -76,7 +76,7 @@ function ExitIntentForm({
                 disabled={status.state === "loading"}
                 className="btn-urgent w-full disabled:cursor-not-allowed disabled:opacity-70"
               >
-                {status.state === "loading" ? "שולח..." : "שלח — נחזור אליך מהר"}
+                {status.state === "loading" ? "שולח..." : "שלח - נחזור אליך מהר"}
               </button>
               {status.state === "error" && (
                 <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-center text-xs font-semibold text-red-700">

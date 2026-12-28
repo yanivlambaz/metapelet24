@@ -241,7 +241,7 @@ export default function CookieConsent() {
             <div className="min-w-0">
               <p className="text-[13px] font-bold text-primary sm:text-sm">אנו מכבדים את פרטיותך</p>
               <p className="mt-0.5 overflow-hidden text-[11px] leading-snug text-slate-600 [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [display:-webkit-box] sm:text-xs sm:[-webkit-line-clamp:unset] sm:[display:block]">
-                אנו משתמשים בעוגיות הכרחיות להפעלת האתר, וכן — בכפוף להסכמתך — בעוגיות לניתוח
+                אנו משתמשים בעוגיות הכרחיות להפעלת האתר, וכן - בכפוף להסכמתך - בעוגיות לניתוח
                 השימוש באתר ולשיפור חוויית המשתמש. ניתן לשנות את העדפותיך בכל עת.
               </p>
               <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px] sm:text-xs">

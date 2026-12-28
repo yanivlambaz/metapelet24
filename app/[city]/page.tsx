@@ -99,7 +99,7 @@ export default async function CityPage({ params }: PageProps) {
           city={city.name}
           formTitle={`מחפשים מטפל או מטפלת ב${city.name}?`}
           formDescription="השאירו שם ומספר טלפון, ורכז שירות יחזור אליכם לבדיקת זמינות באזור."
-          mobileFormCopy="השאירו שם ומספר — רכז שירות יבדוק זמינות באזור."
+          mobileFormCopy="השאירו שם ומספר - רכז שירות יבדוק זמינות באזור."
           buttonLabel="השאירו פרטים ונחזור אליכם"
           showPrice
           whatsappMessage={whatsappMessage}
@@ -114,9 +114,9 @@ export default async function CityPage({ params }: PageProps) {
                 <span className="h-px w-8 bg-current opacity-50" />
                 מה כולל השירות
               </p>
-              <h2 className="mt-3 text-[25px] font-bold leading-tight lg:text-[38px]">מה כן — ומה לא</h2>
+              <h2 className="mt-3 text-[25px] font-bold leading-tight lg:text-[38px]">מה כן - ומה לא</h2>
               <p className="mt-3 text-[15.5px] leading-relaxed text-(--nc-muted) lg:text-[17px]">
-                שקיפות מלאה לפני שמתחייבים — מה נעשה ב{city.name}, ומה נשאר בידי אנשי מקצוע רפואיים.
+                שקיפות מלאה לפני שמתחייבים - מה נעשה ב{city.name}, ומה נשאר בידי אנשי מקצוע רפואיים.
               </p>
             </div>
             <div className="mt-6 lg:col-span-8 lg:mt-0">
@@ -138,13 +138,13 @@ export default async function CityPage({ params }: PageProps) {
             <h2 className="text-[24px] font-bold lg:text-[32px]">מטפלת ללילה ב{city.name}</h2>
             <div className="mt-4 space-y-4 text-[16.5px] leading-[1.75] text-(--nc-ink)/90 lg:text-[18px]">
               <p>
-                בלילות שבהם אף אחד מהבית לא יכול להישאר ליד ההורה, אפשר לתאם מטפלת לילה ישראלית ב{city.name} — בבית או
-                בבית החולים. מטפלת הלילה משגיחה, מסייעת בקימה ובהליכה לשירותים, ומזכירה תרופות בלבד — בלי מתן התרופה.
+                בלילות שבהם אף אחד מהבית לא יכול להישאר ליד ההורה, אפשר לתאם מטפלת לילה ישראלית ב{city.name} - בבית או
+                בבית החולים. מטפלת הלילה משגיחה, מסייעת בקימה ובהליכה לשירותים, ומזכירה תרופות בלבד - בלי מתן התרופה.
                 אפשר לתאם לילה אחד, סוף שבוע או רצף של לילות, לפי הזמינות באזור.
               </p>
               <p>
-                גם באשפוז — ב{hospitalNames} — אפשר לתאם השגחת לילה, אם המחלקה מתירה נוכחות מלווה פרטי. את כללי המחלקה
-                בודקים מראש, ואת הזמינות בודקים בשיחה עם רכז שירות — בלי הבטחות מראש.{" "}
+                גם באשפוז - ב{hospitalNames} - אפשר לתאם השגחת לילה, אם המחלקה מתירה נוכחות מלווה פרטי. את כללי המחלקה
+                בודקים מראש, ואת הזמינות בודקים בשיחה עם רכז שירות - בלי הבטחות מראש.{" "}
                 <Link href="/services/night-caregiver" className="font-semibold text-(--nc-teal) hover:underline">
                   מידע מלא על השגחת לילה
                 </Link>
@@ -170,7 +170,7 @@ export default async function CityPage({ params }: PageProps) {
             <h2 className="text-[24px] font-bold lg:text-[32px]">מטפל לבית חולים ב{city.name}</h2>
             <div className="mt-4 space-y-4 text-[16.5px] leading-[1.75] text-(--nc-ink)/90 lg:text-[18px]">
               <p>
-                כשבן משפחה מאושפז ב{city.name} ובסביבתה, היום במחלקה ארוך — ולא תמיד יש מי שיישאר ליד המיטה. מטפל פרטי
+                כשבן משפחה מאושפז ב{city.name} ובסביבתה, היום במחלקה ארוך - ולא תמיד יש מי שיישאר ליד המיטה. מטפל פרטי
                 לבית חולים יושב ליד המטופל, מסייע באכילה ובשתייה לפי מה שהמחלקה מתירה, מלווה לבדיקות ומעדכן את המשפחה.
                 מטפל פרטי אינו חלק מהצוות הרפואי, נותן תזכורת לתרופות בלבד, והכניסה תלויה בכללי המחלקה.
               </p>
@@ -187,7 +187,7 @@ export default async function CityPage({ params }: PageProps) {
               <ContextualCallback
                 formType={`city-${city.slug}-hospital`}
                 heading={`צריכים מטפל לבית חולים ב${city.name}?`}
-                copy={`ספרו באיזה בית חולים ובאילו שעות צריך מישהו — ${PROMISES.human}, ונבדוק זמינות באזור.`}
+                copy={`ספרו באיזה בית חולים ובאילו שעות צריך מישהו - ${PROMISES.human}, ונבדוק זמינות באזור.`}
                 cta="בקשו שיחה על ליווי בבית חולים"
                 city={city.name}
                 careType={`מטפל לבית חולים ב${city.name}`}
@@ -220,12 +220,12 @@ export default async function CityPage({ params }: PageProps) {
 
         <LandingLicenseTrust
           callbackHeading={`רוצים לבדוק זמינות ב${city.name}?`}
-          callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור — זו שיחה אנושית, לא בדיקה אוטומטית."
+          callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור - זו שיחה אנושית, לא בדיקה אוטומטית."
           callbackCta="בדקו זמינות עם רכז שירות"
           formType={`city-${city.slug}-license`}
         />
 
-        <LandingFaq index="—" label="שאלות" heading={`שאלות על מטפלת פרטית ב${city.name}`} items={guide.faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+        <LandingFaq index="-" label="שאלות" heading={`שאלות על מטפלת פרטית ב${city.name}`} items={guide.faqs.map((f) => ({ q: f.question, a: f.answer }))} />
 
         <LandingFinal
           formType={`city-${city.slug}-final`}

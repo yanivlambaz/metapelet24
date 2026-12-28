@@ -2,9 +2,9 @@ import MotionReveal from "@/components/MotionReveal";
 import type { ServiceData } from "@/lib/data/services";
 
 const processSteps = [
-  { step: "1", title: "ממלאים בקשה קצרה", text: "פרטים בסיסיים — סוג טיפול, מיקום ודחיפות." },
+  { step: "1", title: "ממלאים בקשה קצרה", text: "פרטים בסיסיים - סוג טיפול, מיקום ודחיפות." },
   { step: "2", title: "מתאימים מטפל במהירות", text: "צוות ההתאמה בוחר מטפל/ת ישראלי/ת מתאים/ה." },
-  { step: "3", title: "מתחילים טיפול תוך שעות", text: "המטפל/ת מגיע/ה אליכם — בבית, בבית החולים או בכל מקום." },
+  { step: "3", title: "מתחילים טיפול תוך שעות", text: "המטפל/ת מגיע/ה אליכם - בבית, בבית החולים או בכל מקום." },
 ];
 
 export default function ServicePageContent({ service }: { service: ServiceData }) {

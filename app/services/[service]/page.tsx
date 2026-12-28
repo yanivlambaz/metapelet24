@@ -97,7 +97,7 @@ export default async function ServicePage({ params }: PageProps) {
           careType={service.careType}
           formTitle={cro?.situationH1 || service.h1}
           formDescription="השאירו שם ומספר טלפון, ורכז שירות יחזור אליכם לבירור הצרכים והתאמת מטפל."
-          mobileFormCopy="השאירו שם ומספר — רכז שירות אנושי יחזור אליכם."
+          mobileFormCopy="השאירו שם ומספר - רכז שירות אנושי יחזור אליכם."
           showPrice={hourlyPriced}
           whatsappMessage={`שלום, אני מחפש/ת ${service.name}`}
         />
@@ -115,13 +115,13 @@ export default async function ServicePage({ params }: PageProps) {
         <LandingHuman
           heading="מאחורי כל פנייה עומד אדם שמקשיב"
           copy={`כשאתם פונים אלינו בנושא ${service.name}, אתם מדברים עם רכז או רכזת שירות שמבינים את הצורך, בודקים את האפשרויות ומסייעים לכם למצוא פתרון מתאים.`}
-          afterCopy="אחרי שליחת הפרטים: רכז חוזר אליכם, שואל מה קרה ואיפה המטופל, ומציע אפשרויות לפי הזמינות באזור — בלי התחייבות בשיחה הראשונה."
+          afterCopy="אחרי שליחת הפרטים: רכז חוזר אליכם, שואל מה קרה ואיפה המטופל, ומציע אפשרויות לפי הזמינות באזור - בלי התחייבות בשיחה הראשונה."
         />
 
         <LandingScope
           index="02"
           label="מה כולל השירות"
-          heading="מה כן — ומה לא"
+          heading="מה כן - ומה לא"
           included={cro?.included ?? []}
           excluded={cro?.excluded ?? []}
         />
@@ -148,7 +148,7 @@ export default async function ServicePage({ params }: PageProps) {
           label="עוד שירותים"
           heading="שירותים שמשפחות שואלים עליהם"
           links={others.slice(0, 6)}
-          note={`מתלבטים איזה שירות מתאים? ספרו מה קורה בשיחה עם רכז השירות — ונבנה את זה יחד. השירות זמין בכל הארץ, בין היתר ב${Object.values(cities)
+          note={`מתלבטים איזה שירות מתאים? ספרו מה קורה בשיחה עם רכז השירות - ונבנה את זה יחד. השירות זמין בכל הארץ, בין היתר ב${Object.values(cities)
             .slice(0, 4)
             .map((c) => c.name)
             .join(", ")} ועוד.`}
@@ -156,7 +156,7 @@ export default async function ServicePage({ params }: PageProps) {
 
         <LandingLicenseTrust
           callbackHeading="רוצים לבדוק זמינות באזור שלכם?"
-          callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור — זו שיחה אנושית, לא בדיקה אוטומטית."
+          callbackCopy="רכז שירות יבדוק איתכם מי זמין באזור - זו שיחה אנושית, לא בדיקה אוטומטית."
           callbackCta="בדקו זמינות עם רכז שירות"
           formType={`service-${service.slug}-license`}
         />

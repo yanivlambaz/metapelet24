@@ -23,7 +23,7 @@ export default function BrandLanding() {
       <BrandHeader variant="landing" />
 
       <main>
-        {/* HERO — form first */}
+        {/* HERO - form first */}
         <section>
           <div className={`${SECTION} pt-5 lg:grid lg:grid-cols-12 lg:gap-10 lg:py-14`}>
             <div className="lg:col-span-6 lg:pt-2">
@@ -85,7 +85,7 @@ export default function BrandLanding() {
           </div>
         </section>
 
-        {/* PROMISES — mobile */}
+        {/* PROMISES - mobile */}
         <section aria-label="מה חשוב לדעת" className="border-b border-(--nc-line) lg:hidden">
           <ol className="divide-y divide-(--nc-line) px-5">
             {PROMISE_LEDGER.map((item) => {
@@ -140,7 +140,7 @@ export default function BrandLanding() {
                 <ContextualCallback
                   formType="landing-availability"
                   heading="רוצים לבדוק זמינות באזור שלכם?"
-                  copy="רכז שירות יבדוק איתכם מי זמין — שיחה אנושית, לא בדיקה אוטומטית."
+                  copy="רכז שירות יבדוק איתכם מי זמין - שיחה אנושית, לא בדיקה אוטומטית."
                   cta="בדקו זמינות עם רכז שירות"
                 />
               </div>
@@ -162,7 +162,7 @@ export default function BrandLanding() {
         <section id="lead-form" className="scroll-mt-24 bg-(--nc-ink) text-white">
           <div className={`${SECTION} py-11 lg:grid lg:grid-cols-12 lg:gap-14 lg:py-16`}>
             <div className="lg:col-span-6">
-              <h2 className="text-[26px] font-bold leading-tight lg:text-[40px]">השאירו מספר טלפון — ונחזור אליכם</h2>
+              <h2 className="text-[26px] font-bold leading-tight lg:text-[40px]">השאירו מספר טלפון - ונחזור אליכם</h2>
               <p className="mt-2.5 text-[16px] text-white/75 lg:text-[18px]">
                 {PROMISES.urgent}, {PROMISES.urgentQualifier}. שיחה ראשונית ללא התחייבות.
               </p>

@@ -10,7 +10,7 @@ const steps = [
     number: "1",
     icon: "📞",
     title: "מתקשרים אלינו",
-    description: "עונה לכם רכז/ת אנושי/ת — בלי מוקד אוטומטי. מספרים בקצרה מה צריך.",
+    description: "עונה לכם רכז/ת אנושי/ת - בלי מוקד אוטומטי. מספרים בקצרה מה צריך.",
   },
   {
     number: "2",
@@ -21,7 +21,7 @@ const steps = [
   {
     number: "3",
     icon: "✅",
-    title: "מטפל/ת מגיע/ה — עד 5 שעות",
+    title: "מטפל/ת מגיע/ה - עד 5 שעות",
     description: "בדחיפות המטפל/ת מגיע/ה אליכם הביתה, לבית החולים או לכל מקום. 24/7.",
   },
 ];
@@ -38,7 +38,7 @@ export default function HowItWorks() {
           </span>
           <h2 className="text-2xl font-bold text-primary sm:text-3xl">איך זה עובד?</h2>
           <p className="mx-auto mt-3 max-w-2xl text-muted">
-            שלושה שלבים פשוטים — מהבקשה ועד לתחילת הטיפול
+            שלושה שלבים פשוטים - מהבקשה ועד לתחילת הטיפול
           </p>
         </MotionReveal>
 

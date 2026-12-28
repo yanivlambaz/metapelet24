@@ -19,17 +19,17 @@ export default function Footer() {
     <footer className="bg-[#0F2D6B] pb-28 text-white md:pb-10">
       <div className="container-main section-padding !pb-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Column 1 — Logo + description */}
+          {/* Column 1 - Logo + description */}
           <div>
             <div className="mb-4">
               <Logo variant="white" className="shrink-0" />
             </div>
             <p className="text-sm leading-relaxed text-blue-100/90">
-              פלטפורמה מובילה לאיתור מטפלים פרטיים ישראלים. שירות מקצועי, מהיר ואמין — 24 שעות ביממה.
+              פלטפורמה מובילה לאיתור מטפלים פרטיים ישראלים. שירות מקצועי, מהיר ואמין - 24 שעות ביממה.
             </p>
           </div>
 
-          {/* Column 2 — Services */}
+          {/* Column 2 - Services */}
           <div>
             <h3 className="mb-4 text-sm font-bold text-white">שירותים</h3>
             <ul className="space-y-2">
@@ -51,7 +51,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3 — Cities */}
+          {/* Column 3 - Cities */}
           <div>
             <h3 className="mb-4 text-sm font-bold text-white">ערים</h3>
             <ul className="grid grid-cols-2 gap-x-2 gap-y-2">
@@ -68,7 +68,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4 — Contact */}
+          {/* Column 4 - Contact */}
           <div>
             <h3 className="mb-4 text-sm font-bold text-white">צרו קשר</h3>
             <div className="space-y-3">

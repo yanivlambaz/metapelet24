@@ -30,7 +30,7 @@ export default function Hero() {
 
       <div className="container-main relative px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          {/* LEFT — content */}
+          {/* LEFT - content */}
           <div className="text-center lg:text-right">
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 20 }}
@@ -39,7 +39,7 @@ export default function Hero() {
               className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-green-400/40 bg-green-500/20 px-4 py-2 text-sm font-semibold"
             >
               <PulsingDot size="md" />
-              מטפל/ת ישראלי/ת בבית — עד 5 שעות בדחיפות
+              מטפל/ת ישראלי/ת בבית - עד 5 שעות בדחיפות
             </motion.div>
 
             <motion.h1
@@ -62,7 +62,7 @@ export default function Hero() {
               החולים או לבית הלקוח
             </motion.p>
 
-            {/* CTA — call first */}
+            {/* CTA - call first */}
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -71,7 +71,7 @@ export default function Hero() {
             >
               <a href={PHONE_HREF} className="btn-urgent w-full text-base sm:w-auto">
                 <PhoneIcon className="h-5 w-5" />
-                התקשרו עכשיו — <span dir="ltr">{PHONE_DISPLAY}</span>
+                התקשרו עכשיו - <span dir="ltr">{PHONE_DISPLAY}</span>
               </a>
               <a
                 href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
@@ -118,7 +118,7 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* RIGHT — image */}
+          {/* RIGHT - image */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, scale: 0.95, x: -20 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}

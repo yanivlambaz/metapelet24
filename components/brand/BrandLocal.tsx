@@ -303,7 +303,7 @@ export function LocalClose({
           <div className="lg:col-span-5">
             <h2 className="text-[28px] font-bold leading-tight lg:text-[36px]">רוצים שנחזור אליכם?</h2>
             <p className="mt-3 text-[16px] leading-relaxed text-white/75">
-              שם ומספר טלפון מספיקים. רכז שירות יבין את הצורך ויבדוק אפשרויות — ללא התחייבות.
+              שם ומספר טלפון מספיקים. רכז שירות יבין את הצורך ויבדוק אפשרויות - ללא התחייבות.
             </p>
             <CallButton location="close" className="mt-6" />
             <div className="mt-4">

@@ -9,7 +9,7 @@ export const COMPANY_STREET_ADDRESS = "מצדה 9";
 export const COMPANY_CITY = "בני ברק";
 export const COMPANY_ADDRESS_DISPLAY = "מצדה 9, בני ברק";
 
-/** Canonical sales WhatsApp destination — single source of truth */
+/** Canonical sales WhatsApp destination - single source of truth */
 export const SALES_WHATSAPP_NUMBER = "972533671855";
 export const SALES_WHATSAPP_URL = "https://wa.me/972533671855";
 
