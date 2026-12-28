@@ -169,6 +169,16 @@ body {
   }
 }
 
+/* Mobile a11y/conversion: enlarge the tappable area of inline contact links
+   on touch devices without changing the visual layout (padding is offset by
+   a matching negative margin). */
+@media (pointer: coarse) {
+  .tap-expand {
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+  }
+}
+
 html[data-callback-open="true"] {
   overflow: hidden;
 }

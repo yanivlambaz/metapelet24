@@ -69,7 +69,7 @@ export function TrackedPhoneLink({
       href={href}
       dir={dir}
       aria-label={ariaLabel}
-      className={className}
+      className={`tap-expand ${className}`}
       onClick={() => trackPhoneClick(clickLocation, number)}
     >
       {children}
@@ -89,7 +89,7 @@ export function TrackedWhatsAppLink({
   children: ReactNode;
 }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className} onClick={() => trackWhatsappClick(clickLocation)}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`tap-expand ${className}`} onClick={() => trackWhatsappClick(clickLocation)}>
       {children}
     </a>
   );
@@ -112,7 +112,7 @@ export function WhatsAppLink({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsappClick(location)}
-      className={`inline-flex items-center gap-1.5 text-[14px] font-semibold underline underline-offset-4 ${
+      className={`tap-expand inline-flex items-center gap-1.5 text-[14px] font-semibold underline underline-offset-4 ${
         tone === "dark"
           ? "text-(--nc-ink) decoration-(--nc-line) hover:decoration-(--nc-ink)"
           : "text-white decoration-white/40 hover:decoration-white"

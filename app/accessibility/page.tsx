@@ -70,7 +70,7 @@ export default function AccessibilityPage() {
       <ul>
         <li>
           טלפון:{" "}
-          <a href={PHONE_HREF}>
+          <a href={PHONE_HREF} className="tap-expand">
             <span dir="ltr">{PHONE_DISPLAY}</span>
           </a>
           ;

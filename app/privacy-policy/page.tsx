@@ -118,7 +118,7 @@ export default function PrivacyPolicyPage() {
         במידע המוחזק אודותיך, לתקנו, לעדכנו או למחקו (ככל שהדבר אפשרי על פי דין), וכן לחזור
         בך מהסכמה שניתנה - ככל שניתנה - לשימושים מסוימים במידע. לפניות בנושא פרטיות ניתן
         ליצור קשר בטלפון{" "}
-        <a href={PHONE_HREF}>
+        <a href={PHONE_HREF} className="tap-expand">
           <span dir="ltr">{PHONE_DISPLAY}</span>
         </a>{" "}
         או בכתובת: {COMPANY_ADDRESS_DISPLAY}.

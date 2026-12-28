@@ -110,7 +110,7 @@ export default function TermsPage() {
       <h2>יצירת קשר</h2>
       <p>
         לשאלות בנוגע לתנאי השימוש ניתן לפנות אלינו בטלפון{" "}
-        <a href={PHONE_HREF}>
+        <a href={PHONE_HREF} className="tap-expand">
           <span dir="ltr">{PHONE_DISPLAY}</span>
         </a>
         . ראו גם את <Link href="/accessibility">הצהרת הנגישות</Link> של האתר.

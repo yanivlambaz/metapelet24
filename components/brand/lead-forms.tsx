@@ -85,7 +85,7 @@ function SuccessNote({
       <a
         href={phoneHref}
         onClick={() => trackPhoneClick("form-success", phoneDisplay)}
-        className={`mt-3 inline-flex text-[15px] font-semibold underline underline-offset-4 ${tone === "light" ? "text-(--nc-ink)" : "text-white"}`}
+        className={`tap-expand mt-3 inline-flex text-[15px] font-semibold underline underline-offset-4 ${tone === "light" ? "text-(--nc-ink)" : "text-white"}`}
       >
         התקשרו עכשיו{" "}
         <span dir="ltr" className="mr-1 tabular-nums">
@@ -98,7 +98,7 @@ function SuccessNote({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackWhatsappClick("form-success")}
-          className={`mt-2 block text-[14px] font-semibold underline underline-offset-4 ${tone === "light" ? "text-(--nc-ink)" : "text-white"}`}
+          className={`tap-expand mt-2 block text-[14px] font-semibold underline underline-offset-4 ${tone === "light" ? "text-(--nc-ink)" : "text-white"}`}
         >
           אפשר גם להוסיף פרטים ב־WhatsApp
         </a>
